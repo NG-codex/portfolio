@@ -30,10 +30,13 @@ export const services = [
   },
 ];
 
+// cle : le bâtiment de la rue 3D qui représente le projet (ne pas changer)
+// capture : true si l'image est une vraie capture d'écran, qu'on peut agrandir
 // image : chemin dans public/, par exemple '/projets/mon-projet.jpg' (facultatif)
 // lien : adresse complète du projet (facultatif)
 export const projets = [
   {
+    cle: 'africana',
     titre: 'Africana Meltingpot, restaurant à Lille',
     texte:
       "Maquette non officielle, réalisée pour être présentée au restaurant. Une page pensée d'abord pour le téléphone, avec la carte à onglets et une barre d'actions toujours sous le pouce.",
@@ -41,6 +44,7 @@ export const projets = [
     image: '/projets/africana.svg',
   },
   {
+    cle: 'sekou', capture: true,
     titre: 'Sekou, gestion scolaire',
     texte:
       "Une application pour un groupe scolaire bilingue : inscriptions, frais et caisse, notes et bulletins, absences, espace parent. Elle s'installe sur le téléphone et la saisie continue sans réseau. React, Node.js et PostgreSQL.",
@@ -48,6 +52,7 @@ export const projets = [
     image: '/projets/sekou.webp',
   },
   {
+    cle: 'nolo', capture: true,
     titre: 'Nolo, orientation santé au Cameroun',
     texte:
       "Prototype réalisé en équipe pour le hackathon AI for Good Lab de l'UIT. Il repère les signes de danger et oriente vers un établissement, un médicament ou du sang disponible, en français et en anglais. Données de démonstration.",
@@ -55,6 +60,7 @@ export const projets = [
     image: '/projets/nolo.webp',
   },
   {
+    cle: 'ultron',
     titre: 'Ultron, assistant vocal',
     texte:
       "Un assistant vocal en français qui fonctionne entièrement en local, sans cloud. Il répond à la voix, lance des commandes sur l'ordinateur et demande confirmation avant les actions sensibles. Python, Vosk, llama.cpp et Piper.",
@@ -62,6 +68,7 @@ export const projets = [
     image: '/projets/ultron.svg',
   },
   {
+    cle: 'mariage',
     titre: 'Application de mariage',
     texte:
       "Les invités partagent photos, vidéos et messages audio depuis leur table, réagissent et commentent. À l'entrée, un QR code enregistre leur arrivée. Un tableau de bord réunit le tout. React, Node.js et Supabase.",
