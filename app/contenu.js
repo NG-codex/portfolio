@@ -19,18 +19,47 @@ const cv = [
   { nom: 'English', href: '/cv/CV-Emmanuel-Ngan-Bitjong-EN.pdf', code: 'en' },
 ];
 
+const MESSAGE = {
+  fr: "Bonjour Emmanuel, je souhaite parler d'un projet de site ou d'application.",
+  en: 'Hello Emmanuel, I would like to talk about a website or application project.',
+};
+
+// Mes liens, affichés dans À propos.
+const liens = [
+  { nom: 'LinkedIn', href: 'https://www.linkedin.com/in/emmanuel-ngan-bitjong-93434143b' },
+  { nom: 'GitHub (Padre237)', href: 'https://github.com/padre237' },
+  { nom: 'GitHub (NG-codex)', href: 'https://github.com/NG-codex' },
+];
+
+// Ma photo : mettre le fichier dans public/ puis indiquer ici son chemin et ses dimensions,
+// par exemple { src: '/photo.webp', largeur: 480, hauteur: 480 }. Tant que c'est null, rien ne s'affiche.
+const photo = null;
+
 // Ce qui ne dépend pas de la langue.
-// cle : le bâtiment de la rue 3D qui représente le projet (ne pas changer, ni l'ordre des projets)
+// cle : le bâtiment de la rue 3D qui représente le projet. L'ordre ici est celui de la rue :
+//       pour le changer, il faut aussi déplacer les bâtiments (app/rue/etat.js, camera.js et Scene.jsx).
+// vedette : la carte est plus grande que les autres
 // outils : les technologies, affichées en petit sous le texte
-// image : chemin dans public/
-// captures : nombre de vraies captures d'écran dans public/projets/<cle>/ (1.webp, 2.webp, ...)
+// image : chemin dans public/, avec ses dimensions
+// dessin : true tant que l'image est un dessin et pas une vraie capture (étiquette « En cours »)
+// captures : dimensions des vraies captures de public/projets/<cle>/ (1.webp, 2.webp, ...)
+// video : { src, apercu, sousTitres: { fr, en } } pour afficher le bouton « Voir la démo » ; null tant qu'elle n'est pas fournie
 // lien : adresse complète du projet (facultatif)
 const projets = [
-  { cle: 'africana', outils: 'Next.js', image: '/projets/africana.svg', lien: '' },
-  { cle: 'sekou', outils: 'React, Node.js, PostgreSQL', image: '/projets/sekou.webp', lien: '', captures: 6 },
-  { cle: 'nolo', outils: 'JavaScript, Python', image: '/projets/nolo.webp', lien: '', captures: 6 },
-  { cle: 'ultron', outils: 'Python, Vosk, llama.cpp, Piper', image: '/projets/ultron.svg', lien: '' },
-  { cle: 'mariage', outils: 'React, Node.js, Supabase', image: '/projets/mariage.svg', lien: '' },
+  {
+    cle: 'sekou',
+    vedette: true,
+    outils: 'React, Node.js, PostgreSQL',
+    image: '/projets/sekou.webp',
+    taille: [1200, 900],
+    captures: [[1600, 1311], [1600, 1111], [1600, 1200], [1600, 1381], [1600, 1222], [1600, 1111]],
+    video: null,
+    lien: '',
+  },
+  { cle: 'nolo', outils: 'JavaScript, Python', image: '/projets/nolo.webp', taille: [1200, 900], captures: Array(6).fill([780, 1600]), lien: '' },
+  { cle: 'mariage', outils: 'React, Node.js, Supabase', image: '/projets/mariage.svg', taille: [400, 300], dessin: true, lien: '' },
+  { cle: 'africana', outils: 'Next.js', image: '/projets/africana.svg', taille: [400, 300], dessin: true, lien: '' },
+  { cle: 'ultron', outils: 'Python, Vosk, llama.cpp, Piper', image: '/projets/ultron.svg', taille: [400, 300], dessin: true, lien: '' },
 ];
 
 const langues = {
@@ -42,9 +71,11 @@ const langues = {
       intro:
         "Je conçois et développe des sites et des applications web sur mesure pour les entreprises, les professionnels et les particuliers : fiables, rapides et pensés d'abord pour le téléphone.",
       aPropos: [
-        "Développeur web full-stack freelance basé au Cameroun, je conçois et développe des applications web sur mesure pour les entreprises, les professionnels et les particuliers.",
-        "De l'analyse des besoins à la mise en production, je prends en charge chaque étape du développement pour livrer des solutions fiables, performantes et adaptées à vos objectifs.",
+        'Je suis Emmanuel, développeur web full-stack freelance au Cameroun. Je travaille seul et à distance : vous échangez directement avec la personne qui construit votre projet.',
+        "Je commence par comprendre votre besoin, puis je vous montre une maquette avant d'écrire le code. À chaque étape, vous savez où en est le projet.",
       ],
+      etapes: ['Échange sur le besoin', 'Maquette à valider', 'Développement', 'Mise en ligne'],
+      photoAlt: 'Portrait d\'Emmanuel Ngan Bitjong',
     },
     services: [
       {
@@ -92,7 +123,7 @@ const langues = {
     contacts: [
       { nom: 'E-mail', texte: EMAIL, lien: `mailto:${EMAIL}` },
       { nom: 'Téléphone', ...TELEPHONE },
-      { nom: 'WhatsApp', texte: 'Écrire sur WhatsApp', lien: WHATSAPP, bouton: true },
+      { nom: 'WhatsApp', texte: 'Écrire sur WhatsApp', lien: `${WHATSAPP}?text=${encodeURIComponent(MESSAGE.fr)}`, bouton: true },
     ],
   },
 
@@ -104,9 +135,11 @@ const langues = {
       intro:
         'I design and build custom websites and web applications for businesses, professionals and individuals: reliable, fast and designed for the phone first.',
       aPropos: [
-        'A freelance full-stack web developer based in Cameroon, I design and build custom web applications for businesses, professionals and individuals.',
-        'From needs analysis to production release, I handle every stage of development to deliver reliable, high-performing solutions that fit your goals.',
+        "I'm Emmanuel, a freelance full-stack web developer in Cameroon. I work alone and remotely: you deal directly with the person building your project.",
+        'I start by understanding what you need, then I show you a mockup before writing any code. At every stage, you know where the project stands.',
       ],
+      etapes: ['Discussing your needs', 'Mockup to approve', 'Development', 'Going live'],
+      photoAlt: 'Portrait of Emmanuel Ngan Bitjong',
     },
     services: [
       {
@@ -154,7 +187,7 @@ const langues = {
     contacts: [
       { nom: 'Email', texte: EMAIL, lien: `mailto:${EMAIL}` },
       { nom: 'Phone', ...TELEPHONE },
-      { nom: 'WhatsApp', texte: 'Message me on WhatsApp', lien: WHATSAPP, bouton: true },
+      { nom: 'WhatsApp', texte: 'Message me on WhatsApp', lien: `${WHATSAPP}?text=${encodeURIComponent(MESSAGE.en)}`, bouton: true },
     ],
   },
 };
@@ -165,11 +198,19 @@ export function contenu(langue) {
   return {
     ...t,
     cv,
+    liens,
+    photo,
+    whatsapp: t.contacts.find((c) => c.bouton),
     projets: projets.map((p) => ({
       ...p,
       ...t.projets[p.cle],
       captures: p.captures
-        ? t.projets[p.cle].legendes.map((legende, i) => ({ src: `/projets/${p.cle}/${i + 1}.webp`, legende }))
+        ? p.captures.map(([largeur, hauteur], i) => ({
+            src: `/projets/${p.cle}/${i + 1}.webp`,
+            legende: t.projets[p.cle].legendes[i],
+            largeur,
+            hauteur,
+          }))
         : null,
     })),
   };

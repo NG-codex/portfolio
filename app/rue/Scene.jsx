@@ -504,19 +504,19 @@ function Monde({ langue }) {
       <Vigie />
       <Decor />
       <Nuages />
-      <Lot nom="africana" x={0} fabrique={monde.africana} T={T} />
-      <Lot nom="sekou" x={19} fabrique={monde.sekou} T={T}>
+      <Lot nom="africana" x={57.5} fabrique={monde.africana} T={T} />
+      <Lot nom="sekou" x={0} fabrique={monde.sekou} T={T}>
         <Drapeau />
       </Lot>
-      <Lot nom="nolo" x={38} fabrique={monde.nolo} T={T}>
+      <Lot nom="nolo" x={19} fabrique={monde.nolo} T={T}>
         <Croix />
       </Lot>
-      <Lot nom="ultron" x={56} fabrique={monde.ultron} T={T}>
+      <Lot nom="ultron" x={76} fabrique={monde.ultron} T={T}>
         <Orbe />
         <Barres />
         <Balise />
       </Lot>
-      <Lot nom="mariage" x={75} fabrique={monde.mariage} T={T}>
+      <Lot nom="mariage" x={38} fabrique={monde.mariage} T={T}>
         <CoeurToit />
         <Ballons />
       </Lot>

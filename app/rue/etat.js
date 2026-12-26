@@ -1,5 +1,5 @@
 // État partagé entre la page (défilement) et la scène 3D.
-export const ARRETS = ['accueil', 'africana', 'sekou', 'nolo', 'ultron', 'mariage', 'services', 'apropos', 'contact'];
+export const ARRETS = ['accueil', 'sekou', 'nolo', 'mariage', 'africana', 'ultron', 'services', 'apropos', 'contact'];
 
 export const etat = {
   p: 0, // arrêt courant, à virgule : 2.5 = à mi-chemin entre le 3e et le 4e

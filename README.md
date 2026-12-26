@@ -28,4 +28,11 @@ Le site existe en français (`/`) et en anglais (`/en/`). Les textes de présent
 
 Les images et captures des projets vont dans `public/projets/`, les deux CV dans `public/cv/`.
 
+Dans `app/contenu.js` :
+
+- `photo` : mettre le fichier dans `public/` et renseigner son chemin pour afficher le portrait dans À propos.
+- `video` (projet Sekou) : renseigner la vidéo, son image d'aperçu et ses sous-titres pour afficher le bouton « Voir la démo ».
+- `dessin: true` : l'image du projet est un dessin, une étiquette « En cours » s'affiche. À retirer quand de vraies captures sont ajoutées.
+- L'ordre des projets est celui des bâtiments de la rue : pour le changer, modifier aussi `app/rue/etat.js`, `app/rue/camera.js` et `app/rue/Scene.jsx`.
+
 Le site est ouvert aux moteurs de recherche (`brouillon` vaut `false` dans `app/contenu.js`). L'adresse publique du site figure dans `app/contenu.js`, `public/robots.txt` et `public/sitemap.xml` : la changer aux trois endroits si le site passe sur un autre nom de domaine.

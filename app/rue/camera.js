@@ -8,15 +8,15 @@ const TAN = Math.tan((FOV * RAD) / 2);
 // Une pose par arrêt : le point visé, la taille de ce qui doit tenir à l'écran,
 // l'angle de vue (lacet, tangage) et l'heure de la journée (d).
 export const POSES = [
-  { c: [15, 4.6, 1], w: 25, h: 12, lacet: 56, tangage: 6, d: 0, etroit: { c: [5.5, 4.4, 1], w: 19, h: 11, lacet: 38 } },
-  { c: [0, 4.1, 1], w: 13.5, h: 9.4, lacet: 9, tangage: 3, d: 0.1 },
-  { c: [19, 5.6, 1], w: 15, h: 12.4, lacet: -9, tangage: 3, d: 0.26 },
-  { c: [38, 3.9, 1], w: 11.6, h: 9, lacet: 9, tangage: 3, d: 0.42 },
-  { c: [56, 4.9, 1], w: 12.6, h: 11, lacet: -9, tangage: 3, d: 0.6 },
-  { c: [75, 4.1, 1.2], w: 15.4, h: 9.6, lacet: 9, tangage: 3, d: 0.76 },
-  { c: [93, 3.1, -2], w: 15, h: 7.4, lacet: -8, tangage: 5, d: 0.87 },
-  { c: [110, 5.6, 1], w: 16, h: 13, lacet: 14, tangage: 3, d: 0.95 },
-  { c: [110.3, 4.3, 1], w: 11.4, h: 9.2, lacet: -5, tangage: 2, d: 1 },
+  { c: [15, 5, 1], w: 25, h: 13.5, lacet: 56, tangage: 6, d: 0, etroit: { c: [6, 5, 1], w: 20, h: 12.5, lacet: 38 } }, // accueil
+  { c: [0, 5.6, 1], w: 15, h: 12.4, lacet: 9, tangage: 3, d: 0.08 }, // Sekou, l'école
+  { c: [19, 3.9, 1], w: 11.6, h: 9, lacet: -9, tangage: 3, d: 0.3 }, // Nolo, la pharmacie
+  { c: [38, 4.1, 1.2], w: 15.4, h: 9.6, lacet: 9, tangage: 3, d: 0.55 }, // mariage, la salle des fêtes
+  { c: [57.5, 4.1, 1], w: 13.5, h: 9.4, lacet: -9, tangage: 3, d: 0.68 }, // Africana, le restaurant
+  { c: [76, 4.9, 1], w: 12.6, h: 11, lacet: 9, tangage: 3, d: 0.8 }, // Ultron, l'atelier
+  { c: [93, 3.1, -2], w: 15, h: 7.4, lacet: -8, tangage: 5, d: 0.88 }, // services, la place
+  { c: [110, 5.6, 1], w: 16, h: 13, lacet: 14, tangage: 3, d: 0.95 }, // à propos, la boutique
+  { c: [110.3, 4.3, 1], w: 11.4, h: 9.2, lacet: -5, tangage: 2, d: 1 }, // contact, la porte
 ];
 
 const ZONE = { cx: 0.5, cy: 0.5, fw: 1, fh: 1 };

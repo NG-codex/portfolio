@@ -458,7 +458,7 @@ export function decor() {
   }
   // Maisons voisines, entre et autour des projets
   const tons = ['#e6d3b3', '#d7c29f', '#b9d7e0', '#e9b9a6', '#cfd9b8', '#e2ddd0'];
-  const voisines = [[9, 5.4], [29.35, 6], [46.75, 6], [65, 5.6], [120.6, 7], [129.2, 7.4], [138, 7], [147, 8], [156, 7]];
+  const voisines = [[10.3, 5.6], [27.6, 6], [48, 5.6], [66.9, 5.8], [120.6, 7], [129.2, 7.4], [138, 7], [147, 8], [156, 7]];
   voisines.forEach(([x, w], j) => maison(B, x, w, 3.9 + r() * 1.5, tons[(j * 5 + 2) % 6], r));
   // Arbres, lampadaires, bancs
   for (const x of [83.3, 102.9]) arbre(B, x, 1.5, 0.85 + r() * 0.2);

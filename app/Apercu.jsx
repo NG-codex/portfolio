@@ -43,7 +43,7 @@ export default function Apercu({ langue, titre, captures }) {
         >
           {captures.map((c, i) => (
             <figure key={c.src}>
-              <img src={c.src} alt={`${titre} : ${c.legende}`} loading="lazy" />
+              <img src={c.src} alt={`${titre} : ${c.legende}`} width={c.largeur} height={c.hauteur} loading="lazy" decoding="async" />
               <figcaption>
                 {i + 1} {t.sur} {n} · {c.legende}
               </figcaption>

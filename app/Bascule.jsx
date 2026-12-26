@@ -29,10 +29,14 @@ export default function Bascule({ langue }) {
     scrollTo({ top: 0, behavior: 'instant' });
     dispatchEvent(new Event('rue:mode'));
   };
+  // Sur grand écran : « Version simple » ou « Version 3D ». Sur téléphone : une pastille « 3D », pleine quand la rue est affichée.
   return (
-    <button type="button" className="bascule" onClick={change} aria-label={t.passer(vers === '3d' ? '3D' : t.simple)}>
-      {t.version ? <span className="long">{t.version} </span> : null}
-      {vers === '3d' ? '3D' : t.simple}
+    <button type="button" className={mode === '3d' ? 'bascule active' : 'bascule'} onClick={change} aria-label={t.passer(vers === '3d' ? '3D' : t.simple)}>
+      <span className="long">
+        {t.version ? `${t.version} ` : ''}
+        {vers === '3d' ? '3D' : t.simple}
+      </span>
+      <span className="court" aria-hidden="true">3D</span>
     </button>
   );
 }
