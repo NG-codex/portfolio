@@ -1,0 +1,78 @@
+:root {
+  color-scheme: light;
+  --jaune: #ffc83d;
+  --encre: #17233f;
+  --papier: #fffaf0;
+  --rouge: #d93a2b;
+  --ciel: #c9ecf5;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--encre);
+  font: 17px/1.55 var(--texte), system-ui, sans-serif;
+  overflow-x: clip;
+}
+h1, h2, h3, dt, .nom { font-family: var(--titres), system-ui, sans-serif; line-height: 1.08; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(36px, 5.2vw, 60px); font-weight: 800; }
+h2 { font-size: clamp(30px, 4vw, 44px); font-weight: 800; }
+h3, dt { font-size: 23px; font-weight: 700; }
+p { margin: 0; max-width: 62ch; }
+ul { list-style: none; margin: 0; padding: 0; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--rouge); outline-offset: 3px; border-radius: 4px; }
+
+.bande { padding: clamp(48px, 7vw, 96px) max(20px, calc((100vw - 1200px) / 2), 5vw); }
+.evitement { position: absolute; left: -999px; padding: 12px; background: var(--papier); z-index: 1; }
+.evitement:focus { left: 12px; top: 12px; }
+
+.entete { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 12px; background: var(--jaune); }
+.nom { font-size: 24px; font-weight: 800; text-decoration: none; }
+.entete nav { display: flex; gap: clamp(12px, 3vw, 32px); }
+.entete a { display: inline-flex; align-items: center; min-height: 44px; }
+.entete nav a { font-weight: 600; text-decoration: none; }
+.entete nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+.accueil { overflow: clip; background: var(--jaune); display: grid; gap: 28px; padding-block: 24px 0; }
+.intro { font-size: 19px; margin-top: 18px; max-width: 44ch; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 26px; }
+.bouton { display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border-radius: 10px; background: var(--encre); color: var(--papier); font-weight: 700; text-decoration: none; }
+.bouton:hover { background: #26375f; }
+.lien { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-underline-offset: 5px; }
+.vitrine { overflow: visible; width: 100%; max-width: 600px; margin-inline: auto; font-family: var(--texte), system-ui, sans-serif; }
+
+.projets ul { display: grid; gap: 40px 28px; margin-top: 36px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); }
+.projets img, .sans-image { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; margin-bottom: 18px; }
+.projets h3 { margin-bottom: 6px; }
+.sans-image { background: var(--ciel); display: grid; place-items: end center; overflow: hidden; }
+.sans-image i { width: 66%; height: 72%; border-radius: 10px 10px 0 0; background: linear-gradient(var(--encre) 22px, #fff 22px); }
+.projets li:nth-child(3n + 2) .sans-image { background: var(--jaune); }
+.projets li:nth-child(3n) .sans-image { background: #f6b3a5; }
+
+.services { background: var(--encre); color: var(--papier); }
+.services dl { margin: 32px 0 0; }
+.services dl div { display: grid; gap: 6px 32px; padding: 24px 0; border-top: 1px solid #ffffff40; }
+.services dt { color: var(--jaune); }
+.services dd { margin: 0; max-width: 56ch; }
+
+.apropos { display: grid; gap: 20px 32px; }
+.apropos p { font-size: 20px; }
+.apropos p + p { margin-top: 14px; }
+
+.contact { background: var(--rouge); color: #fff; }
+.contact :focus-visible { outline-color: #fff; }
+.contact ul, .contact p { margin-top: 28px; font-size: 20px; }
+.contact li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
+.contact li span { width: 90px; }
+.contact li a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; text-underline-offset: 5px; overflow-wrap: anywhere; }
+.pied { background: var(--encre); color: var(--papier); padding-block: 24px; font-size: 15px; }
+
+@media (min-width: 800px) {
+  .accueil { grid-template-columns: 1fr 1.05fr; align-items: end; }
+  .accueil > div { align-self: center; padding-bottom: 48px; }
+  .services dl div, .apropos { grid-template-columns: 1fr 2fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
