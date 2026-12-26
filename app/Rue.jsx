@@ -87,7 +87,8 @@ export default function Rue({ langue }) {
       });
     };
 
-    const defile = () => {
+    const vus = fiches.map(() => 1);
+    const calcule = () => {
       const y = scrollY;
       let p = 0;
       for (let i = 0; i < els.length; i++) {
@@ -98,18 +99,32 @@ export default function Rue({ langue }) {
       }
       etat.p = p;
       // Une fiche s'efface en arrivant sous l'en-tête, pour ne pas se mêler au menu.
-      for (const f of fiches) {
-        const o = Math.min(1, Math.max(0, (f.getBoundingClientRect().top - 30) / 36));
+      // On lit d'abord toutes les positions, puis on écrit seulement ce qui change :
+      // le navigateur ne recalcule pas la page à chaque fiche pendant le défilement.
+      const hautsFiches = fiches.map((f) => f.getBoundingClientRect().top);
+      fiches.forEach((f, i) => {
+        const o = Math.round(Math.min(1, Math.max(0, (hautsFiches[i] - 30) / 36)) * 20) / 20;
+        if (o === vus[i]) return;
+        vus[i] = o;
         f.style.opacity = o;
         f.style.visibility = o ? '' : 'hidden';
-      }
+      });
       if (barre.current) barre.current.style.transform = `scaleX(${p / (els.length - 1)})`;
       setIci(Math.round(p));
+    };
+    // Au plus un calcul par image affichée, même si le téléphone envoie plusieurs défilements.
+    let attente = 0;
+    const defile = () => {
+      if (attente) return;
+      attente = requestAnimationFrame(() => {
+        attente = 0;
+        calcule();
+      });
     };
 
     const tout = () => {
       mesure();
-      defile();
+      calcule();
     };
     tout();
     const ro = new ResizeObserver(tout);
@@ -121,6 +136,7 @@ export default function Rue({ langue }) {
       ro.disconnect();
       removeEventListener('resize', tout);
       removeEventListener('scroll', defile);
+      cancelAnimationFrame(attente);
       document.body.style.cursor = '';
       fiches.forEach((f) => f.removeAttribute('style'));
     };

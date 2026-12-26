@@ -691,41 +691,25 @@ export function texCarte(pays, ville) {
   return tex;
 }
 
-// L'écran de code : des lignes colorées qui défilent.
+// L'écran de code : des lignes colorées. L'image se répète, la scène la fait glisser.
 export function texCode() {
-  const { x, tex } = toile(512, 320);
+  const { x, tex } = toile(512, 512);
   const teintes = ['#7fe3f7', '#ffc83d', '#f6b3a5', '#9fe6b0', '#c9ced8'];
-  const lignes = Array.from({ length: 40 }, (_, i) => ({
-    retrait: [0, 1, 2, 2, 1, 0, 1, 2, 3, 1][i % 10],
-    mots: Array.from({ length: 2 + ((i * 7) % 4) }, (_, k) => [30 + ((i * 13 + k * 29) % 80), teintes[(i + k * 2) % 5]]),
-  }));
-  const dessine = (t) => {
-    x.fillStyle = '#0d162b';
-    x.fillRect(0, 0, 512, 320);
-    x.fillStyle = '#172446';
-    x.fillRect(0, 0, 512, 26);
-    [P.rouge, P.jaune, '#9fe6b0'].forEach((c, k) => {
-      x.fillStyle = c;
-      x.beginPath();
-      x.arc(18 + k * 20, 13, 6, 0, PI * 2);
-      x.fill();
-    });
-    const decal = (t * 22) % (lignes.length * 24);
-    for (let i = 0; i < lignes.length * 2; i++) {
-      const y = 44 + i * 24 - decal;
-      if (y < 30 || y > 330) continue;
-      const l = lignes[i % lignes.length];
-      let cx = 20 + l.retrait * 26;
-      for (const [w, c] of l.mots) {
-        x.fillStyle = c;
-        x.fillRect(cx, y, w, 10);
-        cx += w + 12;
-      }
+  x.fillStyle = '#0d162b';
+  x.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 16; i++) {
+    let cx = 24 + [0, 1, 2, 2, 1, 0, 1, 2, 3, 1][i % 10] * 28;
+    for (let k = 0; k < 2 + ((i * 7) % 4); k++) {
+      const w = 34 + ((i * 13 + k * 29) % 86);
+      x.fillStyle = teintes[(i + k * 2) % 5];
+      x.fillRect(cx, 10 + i * 32, w, 13);
+      cx += w + 14;
     }
-    tex.needsUpdate = true;
-  };
-  dessine(0);
-  return { tex, dessine };
+  }
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(1, 0.6);
+  tex.needsUpdate = true;
+  return tex;
 }
 
 // Le rideau de fer de l'atelier, base à l'origine.

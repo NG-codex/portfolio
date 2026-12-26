@@ -80,7 +80,7 @@ const borne = (x) => Math.min(1, Math.max(-1, x));
 // Si l'appareil peine, on allège d'abord l'image, puis on revient à la version simple.
 function Vigie() {
   const setDpr = useThree((s) => s.setDpr);
-  const m = useRef({ t: -2.5, n: 0, lent: 0, allege: false });
+  const m = useRef({ t: -2.5, n: 0, lent: 0, cran: 0 });
   useFrame((_, dt) => {
     const v = m.current;
     if (navigator.webdriver || dt > 0.5 || document.visibilityState !== 'visible') return;
@@ -91,9 +91,11 @@ function Vigie() {
     const moyenne = v.t / v.n;
     v.t = 0;
     v.n = 0;
-    if (moyenne > 0.05 && !v.allege) {
-      v.allege = true;
-      setDpr(1);
+    // Sous 36 images par seconde environ, on allège d'un cran : image un peu moins fine, mais défilement fluide.
+    if (moyenne > 0.028 && v.cran < 2) {
+      v.cran++;
+      setDpr(v.cran === 1 ? Math.min(1.25, window.devicePixelRatio || 1) : 1);
+      v.t = -1;
     } else if (moyenne > 0.125 && ++v.lent >= 2) quitter();
     else if (moyenne <= 0.125) v.lent = 0;
   });
@@ -729,14 +731,11 @@ function PorteBoutique({ T }) {
 /* ---------- L'atelier du soir, dans la boutique ---------- */
 
 function EcranCode() {
-  const { tex, dessine } = useMemo(() => monde.texCode(), []);
+  const tex = useMemo(() => monde.texCode(), []);
   const mat = useMemo(() => new THREE.MeshBasicMaterial({ map: tex }), [tex]);
-  const dernier = useRef(0);
-  useFrame(({ clock }) => {
-    // Le code ne défile que lorsqu'on est près de la boutique, huit fois par seconde.
-    if (etat.pl < 6.6 || clock.elapsedTime - dernier.current < 0.12) return;
-    dernier.current = clock.elapsedTime;
-    dessine(clock.elapsedTime);
+  useFrame((_, dt) => {
+    // Le code défile en faisant glisser l'image : rien n'est redessiné, donc aucun à-coup.
+    if (etat.pl > 6.8) tex.offset.y = (tex.offset.y - Math.min(dt, 0.1) * 0.045 + 1) % 1;
   });
   return (
     <mesh position={[-2.25, 1.89, -7.03]} material={mat}>
@@ -751,6 +750,7 @@ function HorlogeMurale() {
   const heures = useRef();
   const secondes = useRef();
   useFrame(() => {
+    if (etat.pl < 6.4) return;
     const d = new Date();
     const s = d.getSeconds() + d.getMilliseconds() / 1000;
     const m = d.getMinutes() + s / 60;
@@ -779,6 +779,7 @@ function Chaise() {
   const g = useRef();
   const geo = useMemo(() => monde.chaise(), []);
   useFrame(({ clock }) => {
+    if (etat.pl < 6.4) return;
     g.current.rotation.y = 0.9 + Math.sin(clock.elapsedTime * 0.45) * 0.35;
   });
   return (
@@ -792,6 +793,7 @@ function Chat() {
   const g = useRef();
   const geo = useMemo(() => monde.chat(), []);
   useFrame(({ clock }) => {
+    if (etat.pl < 6.4) return;
     const r = 1 + Math.sin(clock.elapsedTime * 1.5) * 0.035;
     g.current.scale.set(1, r, 1);
   });
@@ -806,6 +808,7 @@ function PlanteSuspendue() {
   const g = useRef();
   const geo = useMemo(() => monde.suspension(), []);
   useFrame(({ clock }) => {
+    if (etat.pl < 6.4) return;
     g.current.rotation.z = Math.sin(clock.elapsedTime * 0.9) * 0.07;
   });
   return (
@@ -820,6 +823,7 @@ function Vapeur() {
   const refs = useRef([]);
   useFrame(({ clock }) => {
     refs.current.forEach((m, i) => {
+      if (etat.pl < 6.4) return;
       const u = (clock.elapsedTime * 0.35 + i / 3) % 1;
       m.position.set(-3.05 + Math.sin(u * 5 + i) * 0.05, 1.3 + u * 0.6, -7.05);
       m.scale.setScalar(0.5 + u);
@@ -839,6 +843,7 @@ function Voyants() {
   const refs = useRef([]);
   useFrame(({ clock }) => {
     refs.current.forEach((m, i) => {
+      if (etat.pl < 6.4) return;
       m.material.opacity = Math.sin(clock.elapsedTime * (3 + i * 1.7) + i * 2) > 0.1 ? 1 : 0.18;
     });
   });
@@ -854,8 +859,13 @@ function Atelier({ T, etapes }) {
   const tableau = useMemo(() => monde.texTableau(T.methode, etapes), [T, etapes]);
   const diplome = useMemo(() => monde.texDiplome(T.diplome), [T]);
   const carte = useMemo(() => monde.texCarte(T.pays, T.ville), [T]);
+  const g = useRef();
+  useFrame(() => {
+    // Loin de la boutique, la pièce n'est ni dessinée ni animée.
+    g.current.visible = etat.pl > 6.4;
+  });
   return (
-    <>
+    <group ref={g} visible={false}>
       <Ecran src="/photo.webp" position={[-1.2, 4.25, -7.52]} taille={[1.86, 1.86]} />
       <EcranCode />
       <Ecran src="/projets/sekou/1.webp" position={[-0.3, 2.0, -7.03]} taille={[1.54, 1.26]} action={ouvrirGalerie('sekou')} />
@@ -877,9 +887,9 @@ function Atelier({ T, etapes }) {
       <Zone position={[0.15, 1.2, -6.42]} taille={[0.5, 0.4, 0.6]} action={ouvrirWhatsApp} />
       <Zone position={[-0.55, 1.2, -6.38]} taille={[0.55, 0.4, 0.65]} action={telechargerCv} />
       <Halo couleur="#ffd27a" taille={2.6} base={0.6} nuit={0} position={[-2.98, 1.85, -6.9]} />
-      <Halo couleur="#ffd27a" taille={3.4} base={0.5} nuit={0} position={[-2.6, 5.1, -3.4]} />
-      <Halo couleur="#ffd27a" taille={3.4} base={0.5} nuit={0} position={[1.6, 5.1, -3.4]} />
-    </>
+      {!etat.leger && <Halo couleur="#ffd27a" taille={3.4} base={0.5} nuit={0} position={[-2.6, 5.1, -3.4]} />}
+      {!etat.leger && <Halo couleur="#ffd27a" taille={3.4} base={0.5} nuit={0} position={[1.6, 5.1, -3.4]} />}
+    </group>
   );
 }
 
@@ -1069,6 +1079,15 @@ function Decor() {
   );
 }
 
+// Ce qui reste derrière les murs une fois dans l'atelier : on ne le dessine plus.
+function Loin({ children }) {
+  const g = useRef();
+  useFrame(() => {
+    g.current.visible = etat.pl < 7.8;
+  });
+  return <group ref={g}>{children}</group>;
+}
+
 function Monde({ langue }) {
   const T = ui[langue].enseignes;
   const etapes = useMemo(() => contenu(langue).profil.etapes, [langue]);
@@ -1082,6 +1101,7 @@ function Monde({ langue }) {
       <Oiseaux />
       <Lucioles />
       <EtoileFilante />
+      <Loin>
       <Lot nom="sekou" x={0} rang={0} fabrique={monde.sekou} T={T}>
         <Drapeau />
         <Horloge />
@@ -1107,6 +1127,7 @@ function Monde({ langue }) {
         <Balise />
         <PorteGarage />
       </Lot>
+      </Loin>
       <Lot nom="services" x={93} rang={5} fabrique={monde.place} T={T}>
         <Fontaine />
       </Lot>
@@ -1115,12 +1136,14 @@ function Monde({ langue }) {
         <PorteBoutique T={T} />
         <Atelier T={T} etapes={etapes} />
       </Lot>
+      <Loin>
       <Guide />
       {passants.map(([habit, peau, z, vitesse, depart]) => (
         <Passant key={depart} habit={habit} peau={peau} z={z} vitesse={vitesse} depart={depart} />
       ))}
       <Voiture couleur={P.jaune} z={8.6} vitesse={3.2} depart={40} />
       <Voiture moto z={5.1} vitesse={-3.4} depart={150} />
+      </Loin>
     </>
   );
 }
@@ -1135,7 +1158,7 @@ export default function Scene({ pret, langue }) {
     <Canvas
       flat
       shadows={!leger}
-      dpr={leger ? [1, 1.6] : [1, 2]}
+      dpr={leger ? [1, 1.5] : [1, 2]}
       camera={{ fov: FOV, near: 1, far: 900, position: [-30, 12, 40] }}
       gl={{ antialias: true, powerPreference: 'high-performance' }}
       style={{ touchAction: 'pan-y' }}
