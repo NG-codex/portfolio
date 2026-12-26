@@ -193,7 +193,9 @@ html.rue .indice::after { content: ''; width: 9px; height: 9px; border: solid; b
 
 html.rue .services dl { margin: 8px 0 0; }
 html.rue .services dl div { display: block; padding: 9px 0 0; border: 0; }
-html.rue .services dt { color: inherit; font-size: 18px; }
+html.rue .services dt { color: inherit; font-size: 16.5px; }
+html.rue .services dd { font-size: 14.5px; line-height: 1.4; }
+html.rue .services dl div { padding-top: 7px; }
 html.rue .apropos h2 { margin-bottom: 10px; }
 html.rue .apropos p + p { margin-top: 10px; }
 html.rue .contact :focus-visible { outline-color: var(--rouge); }

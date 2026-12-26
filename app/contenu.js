@@ -79,16 +79,28 @@ const langues = {
     },
     services: [
       {
-        titre: 'Application web sur mesure',
-        texte: "Un outil construit pour votre activité : gestion, suivi, espace client. De l'analyse des besoins à la mise en production.",
+        titre: 'Applications web et mobiles',
+        texte: 'Des outils de gestion sur mesure, installables sur téléphone, qui continuent de fonctionner sans réseau.',
       },
       {
-        titre: 'Site vitrine',
-        texte: 'Un site qui présente votre activité avec clarté et donne envie de vous contacter. Vous validez une maquette avant le développement.',
+        titre: 'Intelligence artificielle',
+        texte: 'Recherche dans vos documents, assistants qui répondent à partir de vos textes, lecture automatique d\'images.',
       },
       {
-        titre: 'Refonte et évolution',
-        texte: 'Votre site ou votre application repris pour gagner en fiabilité, en rapidité et en confort sur téléphone.',
+        titre: 'Cartes et géolocalisation',
+        texte: 'Cartes interactives, localisation de vos points de service, collecte de données sur le terrain.',
+      },
+      {
+        titre: 'Sites vitrines',
+        texte: 'Un site clair et rapide, avec une maquette à valider avant le développement.',
+      },
+      {
+        titre: 'Intégrations',
+        texte: 'Votre application reliée à WhatsApp, à vos outils de gestion et à vos autres services.',
+      },
+      {
+        titre: 'Refonte et mise en ligne',
+        texte: 'Reprise d\'un site ou d\'une application, hébergement et mises à jour.',
       },
     ],
     projets: {
@@ -144,16 +156,28 @@ const langues = {
     },
     services: [
       {
-        titre: 'Custom web application',
-        texte: 'A tool built for your business: management, tracking, client area. From needs analysis to production release.',
+        titre: 'Web and mobile applications',
+        texte: 'Custom management tools that install on a phone and keep working offline.',
       },
       {
-        titre: 'Showcase website',
-        texte: 'A site that presents your business clearly and makes people want to get in touch. You approve a mockup before development starts.',
+        titre: 'Artificial intelligence',
+        texte: 'Search across your documents, assistants that answer from your own texts, automatic reading of images.',
       },
       {
-        titre: 'Redesign and upgrades',
-        texte: 'Your site or application reworked to be more reliable, faster and more comfortable on a phone.',
+        titre: 'Maps and geolocation',
+        texte: 'Interactive maps, locating your service points, field data collection.',
+      },
+      {
+        titre: 'Showcase websites',
+        texte: 'A clear, fast site, with a mockup to approve before development.',
+      },
+      {
+        titre: 'Integrations',
+        texte: 'Your application connected to WhatsApp, your management tools and your other services.',
+      },
+      {
+        titre: 'Redesign and deployment',
+        texte: 'Reworking a site or an application, hosting and updates.',
       },
     ],
     projets: {
