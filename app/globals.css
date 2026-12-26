@@ -60,7 +60,11 @@ a { color: inherit; }
 .apropos .fiche { display: grid; gap: 20px 32px; }
 .apropos p { font-size: 20px; }
 .apropos p + p { margin-top: 14px; }
-.portrait { float: left; width: 72px; height: 72px; margin-right: 16px; border-radius: 50%; object-fit: cover; }
+.portrait { display: block; width: 112px; height: 112px; margin-bottom: 14px; border-radius: 50%; object-fit: cover; }
+html.rue .apropos h2 { display: flex; align-items: center; gap: 14px; }
+html.rue .portrait { flex: none; width: clamp(44px, 13vw, 60px); height: clamp(44px, 13vw, 60px); margin: 0; }
+html.rue .apropos h2 { margin-bottom: 6px; }
+@media (max-height: 700px) { html.rue .apropos .cv a { min-height: 30px; } html.rue .apropos .fiche p:not(.reponse, .cv) { font-size: 14.5px; line-height: 1.45; } }
 .etapes { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 16px 0 0; padding: 0; list-style: none; counter-reset: etape; font-size: 15px; font-weight: 600; }
 .etapes li { display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 6px; border-radius: 999px; background: #17233f12; counter-increment: etape; }
 .etapes li::before { content: counter(etape); display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--encre); color: var(--papier); font-size: 13px; }

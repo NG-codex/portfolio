@@ -33,7 +33,7 @@ const liens = [
 
 // Ma photo : mettre le fichier dans public/ puis indiquer ici son chemin et ses dimensions,
 // par exemple { src: '/photo.webp', largeur: 480, hauteur: 480 }. Tant que c'est null, rien ne s'affiche.
-const photo = null;
+const photo = { src: '/photo.webp', largeur: 480, hauteur: 480 };
 
 // Ce qui ne dépend pas de la langue.
 // cle : le bâtiment de la rue 3D qui représente le projet. L'ordre ici est celui de la rue :
