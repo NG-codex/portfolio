@@ -42,8 +42,8 @@ const langues = {
       intro:
         'Je crée des sites pour les commerces, restaurants et indépendants. Vos clients vous trouvent, comprennent votre offre et vous contactent en quelques secondes, depuis leur téléphone.',
       aPropos: [
-        "Je suis développeur web full-stack freelance, basé au Cameroun. Je travaille à distance et en direct avec vous : vous parlez à la personne qui construit votre site.",
-        "J'aime les outils qui servent au quotidien : gérer une école, trouver un médicament, réunir les souvenirs d'un mariage. Je les pense pour le téléphone et, quand il le faut, pour les connexions fragiles.",
+        "Développeur web full-stack freelance basé au Cameroun, je conçois et développe des applications web sur mesure pour les entreprises, les professionnels et les particuliers.",
+        "De l'analyse des besoins à la mise en production, je prends en charge chaque étape du développement pour livrer des solutions fiables, performantes et adaptées à vos objectifs.",
       ],
     },
     services: [
@@ -95,8 +95,8 @@ const langues = {
       intro:
         'I build websites for shops, restaurants and independent professionals. Your customers find you, understand what you offer and get in touch within seconds, from their phone.',
       aPropos: [
-        "I'm a freelance full-stack web developer based in Cameroon. I work remotely and directly with you: you talk to the person who builds your site.",
-        'I like tools that are useful every day: running a school, finding a medicine, gathering the memories of a wedding. I design them for the phone and, when needed, for unreliable connections.',
+        'A freelance full-stack web developer based in Cameroon, I design and build custom web applications for businesses, professionals and individuals.',
+        'From needs analysis to production release, I handle every stage of development to deliver reliable, high-performing solutions that fit your goals.',
       ],
     },
     services: [
