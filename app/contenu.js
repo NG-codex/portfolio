@@ -69,7 +69,7 @@ const langues = {
       metier: 'Développeur full-stack',
       titre: 'Chaque projet a sa porte. Je construis la vôtre.',
       intro:
-        'Site, application, assistant intelligent ou carte interactive : je dessine les plans, je monte les murs et je vous remets les clés.',
+        'Entrez avec une idée, repartez avec un site ou une application qui tourne.',
       aPropos: [
         'Je suis Emmanuel, développeur web full-stack au Cameroun. Je travaille seul et à distance : vous échangez directement avec la personne qui construit votre projet.',
         "Je commence par comprendre votre besoin, puis je vous montre une maquette avant d'écrire le code. À chaque étape, vous savez où en est le projet.",
@@ -146,7 +146,7 @@ const langues = {
       metier: 'Full-stack developer',
       titre: 'Every project has its door. I build yours.',
       intro:
-        'Website, application, smart assistant or interactive map: I draw the plans, build the walls and hand you the keys.',
+        'Come in with an idea, leave with a website or an application that works.',
       aPropos: [
         "I'm Emmanuel, a full-stack web developer in Cameroon. I work alone and remotely: you deal directly with the person building your project.",
         'I start by understanding what you need, then I show you a mockup before writing any code. At every stage, you know where the project stands.',
