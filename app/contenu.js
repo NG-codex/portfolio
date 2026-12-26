@@ -67,11 +67,11 @@ const langues = {
     profil: {
       nom: NOM,
       metier: 'Développeur full-stack',
-      titre: 'Votre vitrine, aussi soignée en ligne que dans la rue.',
+      titre: 'Donnez pignon sur rue à vos idées.',
       intro:
-        "Je conçois et développe des sites et des applications web sur mesure pour les entreprises, les professionnels et les particuliers : fiables, rapides et pensés d'abord pour le téléphone.",
+        "Je bâtis des sites et des applications sur mesure, de la première esquisse à la mise en ligne. Ils tiennent dans la poche, fonctionnent sans réseau et, quand il le faut, cherchent, cartographient et répondent grâce à l'intelligence artificielle.",
       aPropos: [
-        'Je suis Emmanuel, développeur web full-stack freelance au Cameroun. Je travaille seul et à distance : vous échangez directement avec la personne qui construit votre projet.',
+        'Je suis Emmanuel, développeur web full-stack au Cameroun. Je travaille seul et à distance : vous échangez directement avec la personne qui construit votre projet.',
         "Je commence par comprendre votre besoin, puis je vous montre une maquette avant d'écrire le code. À chaque étape, vous savez où en est le projet.",
       ],
       etapes: ['Échange sur le besoin', 'Maquette à valider', 'Développement', 'Mise en ligne'],
@@ -144,11 +144,11 @@ const langues = {
     profil: {
       nom: NOM,
       metier: 'Full-stack developer',
-      titre: 'Your shopfront, as polished online as on the street.',
+      titre: 'Give your ideas an address of their own.',
       intro:
-        'I design and build custom websites and web applications for businesses, professionals and individuals: reliable, fast and designed for the phone first.',
+        'I build custom websites and applications, from the first sketch to launch. They fit in a pocket, work offline and, when needed, search, map and answer with the help of artificial intelligence.',
       aPropos: [
-        "I'm Emmanuel, a freelance full-stack web developer in Cameroon. I work alone and remotely: you deal directly with the person building your project.",
+        "I'm Emmanuel, a full-stack web developer in Cameroon. I work alone and remotely: you deal directly with the person building your project.",
         'I start by understanding what you need, then I show you a mockup before writing any code. At every stage, you know where the project stands.',
       ],
       etapes: ['Discussing your needs', 'Mockup to approve', 'Development', 'Going live'],
