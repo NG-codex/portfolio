@@ -1,6 +1,6 @@
 # Portfolio
 
-Portfolio d'Emmanuel Ngan Bitjong, développeur web freelance. Site d'une page fait avec Next.js (App Router), en export statique.
+Portfolio d'Emmanuel Ngan Bitjong, développeur full-stack. Site d'une page fait avec Next.js (App Router), en export statique.
 
 ## Lancer le site
 

@@ -66,7 +66,7 @@ const langues = {
   fr: {
     profil: {
       nom: NOM,
-      metier: 'Développeur web freelance',
+      metier: 'Développeur full-stack',
       titre: 'Votre vitrine, aussi soignée en ligne que dans la rue.',
       intro:
         "Je conçois et développe des sites et des applications web sur mesure pour les entreprises, les professionnels et les particuliers : fiables, rapides et pensés d'abord pour le téléphone.",
@@ -143,7 +143,7 @@ const langues = {
   en: {
     profil: {
       nom: NOM,
-      metier: 'Freelance web developer',
+      metier: 'Full-stack developer',
       titre: 'Your shopfront, as polished online as on the street.',
       intro:
         'I design and build custom websites and web applications for businesses, professionals and individuals: reliable, fast and designed for the phone first.',
