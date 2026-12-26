@@ -1,9 +1,9 @@
 // Illustration : une boutique dont la façade est une fenêtre de navigateur.
 const BANDES = [0, 1, 2, 3, 4, 5, 6, 7];
 
-export default function Vitrine() {
+export default function Vitrine({ t }) {
   return (
-    <svg className="vitrine" viewBox="0 0 600 520" role="img" aria-label="Une boutique dont la façade est une fenêtre de navigateur">
+    <svg className="vitrine" viewBox="0 0 600 520" role="img" aria-label={t.vitrine}>
       <defs>
         <linearGradient id="verre" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#c9ecf5" />
@@ -24,7 +24,7 @@ export default function Vitrine() {
       <circle cx="144" cy="106" r="8" fill="#ffc83d" />
       <circle cx="168" cy="106" r="8" fill="#86c9de" />
       <rect x="194" y="92" width="286" height="28" rx="14" fill="#fffaf0" />
-      <text x="214" y="112" fontSize="16" fontWeight="600" fill="#17233f">votre-boutique.fr</text>
+      <text x="214" y="112" fontSize="16" fontWeight="600" fill="#17233f">{t.enseignes.adresse}</text>
 
       {/* Store */}
       <path d="M92 214h416v22H92z" fill="#17233f" opacity=".16" />
@@ -56,7 +56,7 @@ export default function Vitrine() {
       <path d="M452 256h12v212h-12z" fill="#ad2a1e" />
       <rect x="382" y="272" width="58" height="112" rx="4" fill="url(#verre)" />
       <path d="M390 300h42v24h-42z" fill="#fffaf0" />
-      <text x="411" y="317" textAnchor="middle" fontSize="13" fontWeight="700" fill="#17233f">Ouvert</text>
+      <text x="411" y="317" textAnchor="middle" fontSize="13" fontWeight="700" fill="#17233f">{t.enseignes.ouvert}</text>
       <circle cx="442" cy="404" r="6" fill="#ffc83d" />
 
       {/* Curseur */}

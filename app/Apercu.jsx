@@ -1,24 +1,63 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
+import { ui } from './textes';
 
-// Ouvre la capture d'écran d'un projet en grand.
-export default function Apercu({ titre, image }) {
-  const ref = useRef(null);
+// Galerie des captures d'écran d'un projet : on passe de l'une à l'autre au doigt, aux flèches ou au clavier.
+export default function Apercu({ langue, titre, captures }) {
+  const t = ui[langue];
+  const fenetre = useRef(null);
+  const piste = useRef(null);
+  const [ici, setIci] = useState(0);
+  const n = captures.length;
+
+  const aller = (i) => {
+    const p = piste.current;
+    p.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * p.clientWidth, behavior: 'smooth' });
+  };
+  const ouvrir = () => {
+    fenetre.current.showModal();
+    piste.current.scrollTo({ left: 0, behavior: 'instant' });
+    setIci(0);
+  };
+
   return (
     <>
-      <button type="button" className="apercu" onClick={() => ref.current.showModal()}>
-        Voir la capture
+      <button type="button" className="apercu" onClick={ouvrir}>
+        {t.voirCaptures(n)}
       </button>
       <dialog
-        ref={ref}
+        ref={fenetre}
         className="visionneuse"
-        aria-label={`Capture d'écran : ${titre}`}
-        onClick={(e) => e.target === ref.current && ref.current.close()}
+        aria-label={`${t.captures} : ${titre}`}
+        onClick={(e) => e.target === fenetre.current && fenetre.current.close()}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowRight') aller(ici + 1);
+          if (e.key === 'ArrowLeft') aller(ici - 1);
+        }}
       >
-        <img src={image} alt={`Capture d'écran : ${titre}`} loading="lazy" />
+        <div
+          ref={piste}
+          className="piste"
+          onScroll={(e) => setIci(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
+        >
+          {captures.map((c, i) => (
+            <figure key={c.src}>
+              <img src={c.src} alt={`${titre} : ${c.legende}`} loading="lazy" />
+              <figcaption>
+                {i + 1} {t.sur} {n} · {c.legende}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
         <form method="dialog">
-          <button>Fermer</button>
+          <button type="button" className="pas" onClick={() => aller(ici - 1)} disabled={ici === 0} aria-label={t.precedente}>
+            ‹
+          </button>
+          <button type="button" className="pas" onClick={() => aller(ici + 1)} disabled={ici === n - 1} aria-label={t.suivante}>
+            ›
+          </button>
+          <button>{t.fermer}</button>
         </form>
       </dialog>
     </>

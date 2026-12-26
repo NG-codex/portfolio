@@ -61,6 +61,11 @@ a { color: inherit; }
 .apropos .fiche { display: grid; gap: 20px 32px; }
 .apropos p { font-size: 20px; }
 .apropos p + p { margin-top: 14px; }
+.cv { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
+.contact li a + a { margin-left: 14px; }
+.piste:focus-visible { outline-offset: -3px; }
+.cv a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-underline-offset: 5px; }
+.entete nav .langue { font-weight: 800; }
 
 .contact { background: var(--rouge); color: #fff; }
 .contact :focus-visible { outline-color: #fff; }
@@ -87,11 +92,17 @@ a { color: inherit; }
 .bascule { font: inherit; font-size: 14px; font-weight: 700; min-height: 40px; padding: 0 14px; border: 2px solid; border-radius: 999px; background: none; color: inherit; cursor: pointer; white-space: nowrap; }
 .bascule:hover { background: var(--encre); border-color: var(--encre); color: var(--papier); }
 .apercu { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
-.visionneuse { border: 0; padding: 0; border-radius: 16px; max-width: min(1100px, 94vw); background: var(--papier); color: var(--encre); overflow: hidden; }
+.outils { margin-top: 8px; font-size: 14px; font-weight: 600; opacity: 0.68; }
+.visionneuse { width: min(1100px, 94vw); max-width: none; padding: 0; border: 0; border-radius: 16px; background: var(--papier); color: var(--encre); overflow: hidden; }
 .visionneuse::backdrop { background: #0d162bcc; }
-.visionneuse img { max-height: 78vh; width: auto; margin-inline: auto; }
-.visionneuse form { padding: 8px 14px; text-align: right; }
-.visionneuse button { font: inherit; font-weight: 700; min-height: 44px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--encre); color: var(--papier); cursor: pointer; }
+.piste { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.piste figure { flex: none; width: 100%; margin: 0; scroll-snap-align: center; }
+.piste img { width: 100%; height: min(72vh, 820px); object-fit: contain; background: #e9edf5; }
+.piste figcaption { padding: 12px 16px 0; font-size: 15px; font-weight: 600; }
+.visionneuse form { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 14px 14px; }
+.visionneuse button { font: inherit; font-weight: 700; min-width: 44px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--encre); color: var(--papier); cursor: pointer; }
+.visionneuse .pas { padding: 0; font-size: 26px; line-height: 1; }
+.visionneuse button:disabled { opacity: 0.3; cursor: default; }
 @media (max-width: 520px) { .entete .large, .bascule .long { display: none; } }
 
 /* ---------- La rue en 3D ----------
@@ -131,6 +142,7 @@ html.rue .actions { margin-top: 16px; }
 html.rue .fiche h2 { font-size: clamp(24px, 2.8vw, 32px); }
 html.rue .fiche h3 { font-size: clamp(21px, 2.3vw, 26px); margin-bottom: 6px; }
 html.rue .fiche p, html.rue .fiche dd { font-size: 15.5px; line-height: 1.5; }
+html.rue .fiche .outils { font-size: 13.5px; margin-top: 6px; }
 html.rue .rang { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 700; opacity: 0.66; }
 html.rue .indice { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 14px; font-weight: 700; }
 html.rue .indice::after { content: ''; width: 9px; height: 9px; border: solid; border-width: 0 3px 3px 0; transform: rotate(45deg); animation: descend 1.6s ease-in-out infinite; }

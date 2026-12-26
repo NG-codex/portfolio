@@ -3,20 +3,9 @@
 import dynamic from 'next/dynamic';
 import { Component, useEffect, useRef, useState } from 'react';
 import { ARRETS, aller, etat } from './rue/etat';
+import { ui } from './textes';
 
 const Scene = dynamic(() => import('./rue/Scene'), { ssr: false });
-
-const NOMS = {
-  accueil: 'Accueil',
-  africana: 'Africana',
-  sekou: 'Sekou',
-  nolo: 'Nolo',
-  ultron: 'Ultron',
-  mariage: 'Mariage',
-  services: 'Services',
-  apropos: 'À propos',
-  contact: 'Contact',
-};
 
 // Revient à la version simple, sans la 3D.
 export function quitter() {
@@ -38,7 +27,8 @@ class Garde extends Component {
   }
 }
 
-export default function Rue() {
+export default function Rue({ langue }) {
+  const t = ui[langue];
   const [actif, setActif] = useState(false);
   const [pret, setPret] = useState(false);
   const [ici, setIci] = useState(0);
@@ -141,16 +131,16 @@ export default function Rue() {
     <>
       <div className={pret ? 'scene prete' : 'scene'} aria-hidden="true">
         <Garde>
-          <Scene pret={() => setPret(true)} />
+          <Scene langue={langue} pret={() => setPret(true)} />
         </Garde>
       </div>
       <div className="avance" aria-hidden="true">
         <i ref={barre} />
       </div>
-      <nav className="plan" aria-label="Arrêts de la rue">
+      <nav className="plan" aria-label={t.plan}>
         {ARRETS.map((n, i) => (
           <button key={n} type="button" aria-current={i === ici ? 'step' : undefined} onClick={() => aller(n)}>
-            <span>{NOMS[n]}</span>
+            <span>{t.arrets[n]}</span>
           </button>
         ))}
       </nav>

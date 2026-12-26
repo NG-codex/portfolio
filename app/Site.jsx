@@ -1,21 +1,37 @@
 import Apercu from './Apercu';
 import Bascule from './Bascule';
-import { contacts, profil, projets, services } from './contenu';
+import { contenu } from './contenu';
 import Rue from './Rue';
+import { ui } from './textes';
 import Vitrine from './Vitrine';
 
-export default function Page() {
+function Cv({ t, cv }) {
+  return (
+    <p className="cv">
+      {t.cv}{' '}
+      {cv.map((c) => (
+        <a key={c.code} href={c.href} download lang={c.code} hrefLang={c.code}>{c.nom}</a>
+      ))}
+    </p>
+  );
+}
+
+// La page entière, dans une langue.
+export default function Site({ langue }) {
+  const t = ui[langue];
+  const { profil, projets, services, contacts, cv } = contenu(langue);
   return (
     <>
-      <a className="evitement" href="#contenu">Aller au contenu</a>
-      <Rue />
+      <a className="evitement" href="#contenu">{t.sauter}</a>
+      <Rue langue={langue} />
       <header className="bande entete">
         <a className="nom" href="#accueil">{profil.nom}</a>
-        <nav aria-label="Navigation principale">
-          <a href="#projets">Projets</a>
-          <a className="large" href="#services">Services</a>
-          <a href="#contact">Contact</a>
-          <Bascule />
+        <nav aria-label={t.navigation}>
+          <a className="large" href="#projets">{t.projets}</a>
+          <a className="large" href="#services">{t.services}</a>
+          <a href="#contact">{t.contact}</a>
+          <a className="langue" href={t.autre.href} lang={t.autre.code} hrefLang={t.autre.code} aria-label={t.autre.nom}>{t.autre.court}</a>
+          <Bascule langue={langue} />
         </nav>
       </header>
 
@@ -26,34 +42,31 @@ export default function Page() {
               <h1>{profil.titre}</h1>
               <p className="intro">{profil.intro}</p>
               <p className="actions">
-                <a className="bouton" href="#contact">Me contacter</a>
-                <a className="lien" href="#projets">Voir les projets</a>
+                <a className="bouton" href="#contact">{t.parler}</a>
+                <a className="lien" href="#projets">{t.voirProjets}</a>
               </p>
-              <p className="indice">Faites défiler pour parcourir la rue</p>
+              <p className="indice">{t.indice}</p>
             </div>
-            <Vitrine />
+            <Vitrine t={t} />
           </div>
         </section>
 
         <section className="bande projets" id="projets">
-          <h2>Projets</h2>
+          <h2>{t.projets}</h2>
           <ul>
             {projets.map((p, i) => (
               <li key={p.cle} className="arret" data-arret={p.cle} data-cote={i % 2 ? 'droite' : 'gauche'}>
                 <div className="pose">
                   <article className="fiche">
-                    {p.image ? (
-                      <img src={p.image} alt="" loading="lazy" />
-                    ) : (
-                      <div className="sans-image" aria-hidden="true"><i /></div>
-                    )}
-                    <p className="rang">Projet {i + 1} sur {projets.length}</p>
+                    <img src={p.image} alt="" loading="lazy" />
+                    <p className="rang">{t.rang(i + 1, projets.length)}</p>
                     <h3>{p.titre}</h3>
                     <p>{p.texte}</p>
+                    <p className="outils">{p.outils}</p>
                     {p.lien ? (
-                      <a className="lien" href={p.lien} aria-label={`Voir le projet ${p.titre}`}>Voir le projet</a>
+                      <a className="lien" href={p.lien} aria-label={`${t.voirProjet} : ${p.titre}`}>{t.voirProjet}</a>
                     ) : null}
-                    {p.capture ? <Apercu titre={p.titre} image={p.image} /> : null}
+                    {p.captures ? <Apercu langue={langue} titre={p.titre} captures={p.captures} /> : null}
                   </article>
                 </div>
               </li>
@@ -64,7 +77,7 @@ export default function Page() {
         <section className="bande services arret" id="services" data-arret="services" data-cote="droite">
           <div className="pose">
             <div className="fiche">
-              <h2>Ce que je peux faire pour vous</h2>
+              <h2>{t.titreServices}</h2>
               <dl>
                 {services.map((s) => (
                   <div key={s.titre}>
@@ -80,8 +93,11 @@ export default function Page() {
         <section className="bande apropos arret" id="a-propos" data-arret="apropos" data-cote="gauche">
           <div className="pose">
             <div className="fiche">
-              <h2>À propos</h2>
-              <div>{profil.aPropos.map((t) => <p key={t}>{t}</p>)}</div>
+              <h2>{t.aPropos}</h2>
+              <div>
+                {profil.aPropos.map((x) => <p key={x}>{x}</p>)}
+                <Cv t={t} cv={cv} />
+              </div>
             </div>
           </div>
         </section>
@@ -89,16 +105,18 @@ export default function Page() {
         <section className="bande contact arret" id="contact" data-arret="contact" data-cote="droite">
           <div className="pose">
             <div className="fiche">
-              <h2>Parlons de votre projet</h2>
-              {contacts.length > 0 ? (
-                <ul>
-                  {contacts.map((c) => (
-                    <li key={c.nom}><span>{c.nom}</span><a href={c.lien}>{c.texte}</a></li>
+              <h2>{t.titreContact}</h2>
+              <ul>
+                {contacts.map((c) => (
+                  <li key={c.nom}><span>{c.nom}</span><a href={c.lien}>{c.texte}</a></li>
+                ))}
+                <li>
+                  <span>{t.cvCourt}</span>
+                  {cv.map((c) => (
+                    <a key={c.code} href={c.href} download lang={c.code} hrefLang={c.code}>{c.nom}</a>
                   ))}
-                </ul>
-              ) : (
-                <p>[E-mail, LinkedIn, GitHub : à compléter]</p>
-              )}
+                </li>
+              </ul>
             </div>
           </div>
         </section>

@@ -1,83 +1,143 @@
-// Tous les textes du site sont ici. Les passages entre crochets sont à compléter.
+// Tous les textes de présentation du site, en français et en anglais.
+// Pour changer un texte, modifier la même entrée dans les deux langues.
 
 // Tant que "brouillon" vaut true, le site demande aux moteurs de recherche de ne pas l'indexer.
 export const brouillon = true;
 
-export const profil = {
-  nom: 'Aaron',
-  metier: 'Développeur web freelance',
-  titre: 'Votre vitrine, aussi soignée en ligne que dans la rue.',
-  intro:
-    "Je suis Aaron, développeur web freelance. Je conçois des sites clairs et rapides, pensés d'abord pour le téléphone.",
-  aPropos: [
-    "Je suis développeur web full-stack freelance, basé au Cameroun. Je travaille à distance et en direct avec vous : vous parlez à la personne qui construit votre site.",
-    "J'aime les outils qui servent au quotidien : gérer une école, trouver un médicament, réunir les souvenirs d'un mariage. Je les pense pour le téléphone et, quand il le faut, pour les connexions fragiles.",
-  ],
+const EMAIL = 'nganbitjongemmanuel@gmail.com';
+
+// Les deux CV, dans public/cv/.
+const cv = [
+  { nom: 'Français', href: '/cv/CV-Emmanuel-Ngan-Bitjong-FR.pdf', code: 'fr' },
+  { nom: 'English', href: '/cv/CV-Emmanuel-Ngan-Bitjong-EN.pdf', code: 'en' },
+];
+
+// Ce qui ne dépend pas de la langue.
+// cle : le bâtiment de la rue 3D qui représente le projet (ne pas changer, ni l'ordre des projets)
+// outils : les technologies, affichées en petit sous le texte
+// image : chemin dans public/
+// captures : nombre de vraies captures d'écran dans public/projets/<cle>/ (1.webp, 2.webp, ...)
+// lien : adresse complète du projet (facultatif)
+const projets = [
+  { cle: 'africana', outils: 'Next.js', image: '/projets/africana.svg', lien: '' },
+  { cle: 'sekou', outils: 'React, Node.js, PostgreSQL', image: '/projets/sekou.webp', lien: '', captures: 6 },
+  { cle: 'nolo', outils: 'JavaScript, Python', image: '/projets/nolo.webp', lien: '', captures: 6 },
+  { cle: 'ultron', outils: 'Python, Vosk, llama.cpp, Piper', image: '/projets/ultron.svg', lien: '' },
+  { cle: 'mariage', outils: 'React, Node.js, Supabase', image: '/projets/mariage.svg', lien: '' },
+];
+
+const langues = {
+  fr: {
+    profil: {
+      nom: 'Aaron',
+      metier: 'Développeur web freelance',
+      titre: 'Votre vitrine, aussi soignée en ligne que dans la rue.',
+      intro:
+        'Je crée des sites pour les commerces, restaurants et indépendants. Vos clients vous trouvent, comprennent votre offre et vous contactent en quelques secondes, depuis leur téléphone.',
+      aPropos: [
+        "Je suis développeur web full-stack freelance, basé au Cameroun. Je travaille à distance et en direct avec vous : vous parlez à la personne qui construit votre site.",
+        "J'aime les outils qui servent au quotidien : gérer une école, trouver un médicament, réunir les souvenirs d'un mariage. Je les pense pour le téléphone et, quand il le faut, pour les connexions fragiles.",
+      ],
+    },
+    services: [
+      { titre: 'Maquette avant de vous engager', texte: 'Vous voyez votre futur site sur votre téléphone avant de décider.' },
+      { titre: 'Site vitrine', texte: 'Un site qui présente votre activité et donne envie de vous appeler.' },
+      { titre: 'Refonte', texte: 'Votre site actuel, repris pour être lisible sur téléphone et rapide à charger.' },
+    ],
+    projets: {
+      africana: {
+        titre: 'Africana Meltingpot, restaurant à Lille',
+        texte:
+          "Proposition de site pour un restaurant : la carte à onglets, et une barre d'actions toujours sous le pouce pour appeler ou réserver. Maquette non officielle, préparée pour être présentée au restaurant.",
+      },
+      sekou: {
+        titre: 'Sekou, gestion scolaire',
+        texte:
+          "Inscriptions, frais et caisse, notes et bulletins, absences, messages des parents : toute la gestion d'un groupe scolaire bilingue dans une seule application. Elle s'installe sur le téléphone et continue de fonctionner sans réseau.",
+        legendes: ['Tableau de bord du directeur', 'Liste des élèves', 'Caisse du jour', 'Notes et bulletins', 'Appel et vie scolaire', 'Messages des parents'],
+      },
+      nolo: {
+        titre: 'Nolo, orientation santé au Cameroun',
+        texte:
+          "Savoir si un signe est grave, trouver un établissement ouvert ou une pharmacie qui a le médicament : Nolo oriente en français et en anglais. Prototype réalisé en équipe pour le hackathon AI for Good Lab de l'UIT, avec des données de démonstration.",
+        legendes: ['Bienvenue', 'Accueil : décrire ou chercher', 'Vérification des signes', "Recherche d'un médicament", "Espace d'une pharmacie", 'Console du ministère'],
+      },
+      ultron: {
+        titre: 'Ultron, assistant vocal',
+        texte:
+          "Un assistant vocal en français qui fonctionne sans connexion : il répond à la voix, lance des commandes sur l'ordinateur et demande confirmation avant les actions sensibles.",
+      },
+      mariage: {
+        titre: 'Application de mariage',
+        texte:
+          "Pendant la fête, les invités partagent photos, vidéos et messages audio depuis leur table. À l'entrée, un QR code enregistre chaque arrivée, et les mariés retrouvent tout dans un tableau de bord.",
+      },
+    },
+    contacts: [{ nom: 'E-mail', texte: EMAIL, lien: `mailto:${EMAIL}` }],
+  },
+
+  en: {
+    profil: {
+      nom: 'Aaron',
+      metier: 'Freelance web developer',
+      titre: 'Your shopfront, as polished online as on the street.',
+      intro:
+        'I build websites for shops, restaurants and independent professionals. Your customers find you, understand what you offer and get in touch within seconds, from their phone.',
+      aPropos: [
+        "I'm a freelance full-stack web developer based in Cameroon. I work remotely and directly with you: you talk to the person who builds your site.",
+        'I like tools that are useful every day: running a school, finding a medicine, gathering the memories of a wedding. I design them for the phone and, when needed, for unreliable connections.',
+      ],
+    },
+    services: [
+      { titre: 'A mockup before you commit', texte: 'You see your future site on your own phone before deciding.' },
+      { titre: 'Showcase website', texte: 'A site that presents your business and makes people want to call you.' },
+      { titre: 'Redesign', texte: 'Your current site, rebuilt to be readable on a phone and fast to load.' },
+    ],
+    projets: {
+      africana: {
+        titre: 'Africana Meltingpot, restaurant in Lille',
+        texte:
+          'Website proposal for a restaurant: a tabbed menu, and an action bar always under the thumb to call or book. Unofficial mockup, prepared to be shown to the restaurant.',
+      },
+      sekou: {
+        titre: 'Sekou, school management',
+        texte:
+          'Enrolment, fees and cash desk, grades and report cards, attendance, messages from parents: everything a bilingual school group needs in a single application. It installs on the phone and keeps working offline.',
+        legendes: ["Head teacher's dashboard", 'Student list', "Today's cash desk", 'Grades and report cards', 'Roll call and school life', 'Messages from parents'],
+      },
+      nolo: {
+        titre: 'Nolo, health guidance in Cameroon',
+        texte:
+          'Knowing whether a symptom is serious, finding an open facility or a pharmacy that has the medicine: Nolo guides people in French and English. Prototype built as a team for the ITU AI for Good Lab hackathon, with demonstration data.',
+        legendes: ['Welcome', 'Home: describe or search', 'Checking the signs', 'Medicine search', "A pharmacy's workspace", 'Ministry console'],
+      },
+      ultron: {
+        titre: 'Ultron, voice assistant',
+        texte:
+          'A French-speaking voice assistant that works offline: it answers by voice, runs commands on the computer and asks for confirmation before sensitive actions.',
+      },
+      mariage: {
+        titre: 'Wedding app',
+        texte:
+          'During the party, guests share photos, videos and voice messages from their table. At the entrance, a QR code records each arrival, and the couple finds everything in one dashboard.',
+      },
+    },
+    contacts: [{ nom: 'Email', texte: EMAIL, lien: `mailto:${EMAIL}` }],
+  },
 };
 
-export const services = [
-  {
-    titre: 'Site vitrine',
-    texte: "Une page ou plusieurs, pour dire qui vous êtes, ce que vous proposez et comment vous joindre.",
-  },
-  {
-    titre: 'Maquette de démonstration',
-    texte: 'Une version que vous pouvez ouvrir et parcourir sur votre téléphone avant de vous décider.',
-  },
-  {
-    titre: 'Refonte',
-    texte: "Votre site actuel repris de zéro : lisible sur mobile, rapide à charger, simple à faire évoluer.",
-  },
-];
-
-// cle : le bâtiment de la rue 3D qui représente le projet (ne pas changer)
-// capture : true si l'image est une vraie capture d'écran, qu'on peut agrandir
-// image : chemin dans public/, par exemple '/projets/mon-projet.jpg' (facultatif)
-// lien : adresse complète du projet (facultatif)
-export const projets = [
-  {
-    cle: 'africana',
-    titre: 'Africana Meltingpot, restaurant à Lille',
-    texte:
-      "Maquette non officielle, réalisée pour être présentée au restaurant. Une page pensée d'abord pour le téléphone, avec la carte à onglets et une barre d'actions toujours sous le pouce.",
-    lien: '',
-    image: '/projets/africana.svg',
-  },
-  {
-    cle: 'sekou', capture: true,
-    titre: 'Sekou, gestion scolaire',
-    texte:
-      "Une application pour un groupe scolaire bilingue : inscriptions, frais et caisse, notes et bulletins, absences, espace parent. Elle s'installe sur le téléphone et la saisie continue sans réseau. React, Node.js et PostgreSQL.",
-    lien: '',
-    image: '/projets/sekou.webp',
-  },
-  {
-    cle: 'nolo', capture: true,
-    titre: 'Nolo, orientation santé au Cameroun',
-    texte:
-      "Prototype réalisé en équipe pour le hackathon AI for Good Lab de l'UIT. Il repère les signes de danger et oriente vers un établissement, un médicament ou du sang disponible, en français et en anglais. Données de démonstration.",
-    lien: '',
-    image: '/projets/nolo.webp',
-  },
-  {
-    cle: 'ultron',
-    titre: 'Ultron, assistant vocal',
-    texte:
-      "Un assistant vocal en français qui fonctionne entièrement en local, sans cloud. Il répond à la voix, lance des commandes sur l'ordinateur et demande confirmation avant les actions sensibles. Python, Vosk, llama.cpp et Piper.",
-    lien: '',
-    image: '/projets/ultron.svg',
-  },
-  {
-    cle: 'mariage',
-    titre: 'Application de mariage',
-    texte:
-      "Les invités partagent photos, vidéos et messages audio depuis leur table, réagissent et commentent. À l'entrée, un QR code enregistre leur arrivée. Un tableau de bord réunit le tout. React, Node.js et Supabase.",
-    lien: '',
-    image: '/projets/mariage.svg',
-  },
-];
-
-// Exemple : { nom: 'E-mail', texte: 'bonjour@exemple.fr', lien: 'mailto:bonjour@exemple.fr' }
-export const contacts = [
-  { nom: 'E-mail', texte: 'nganbitjongemmanuel@gmail.com', lien: 'mailto:nganbitjongemmanuel@gmail.com' },
-];
+// Le contenu complet du site dans une langue ('fr' ou 'en').
+export function contenu(langue) {
+  const t = langues[langue];
+  return {
+    ...t,
+    cv,
+    projets: projets.map((p) => ({
+      ...p,
+      ...t.projets[p.cle],
+      captures: p.captures
+        ? t.projets[p.cle].legendes.map((legende, i) => ({ src: `/projets/${p.cle}/${i + 1}.webp`, legende }))
+        : null,
+    })),
+  };
+}

@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { FOV, pose } from './camera';
 import { quitter } from '../Rue';
+import { ui } from '../textes';
 import { aller, etat } from './etat';
 import * as monde from './monde';
 
@@ -209,8 +210,8 @@ function Enseigne({ spec }) {
 const INVISIBLE = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
 
 // Un bâtiment cliquable : il mène à la fiche du projet.
-function Lot({ nom, x, fabrique, children }) {
-  const { geo, boite, enseignes: liste } = useMemo(fabrique, [fabrique]);
+function Lot({ nom, x, fabrique, T, children }) {
+  const { geo, boite, enseignes: liste } = useMemo(() => fabrique(T), [fabrique, T]);
   const groupe = useRef();
   const survol = useRef(0);
   const cible = useRef(0);
@@ -495,33 +496,34 @@ function Decor() {
   );
 }
 
-function Monde() {
+function Monde({ langue }) {
+  const T = ui[langue].enseignes;
   return (
     <>
       <Chef />
       <Vigie />
       <Decor />
       <Nuages />
-      <Lot nom="africana" x={0} fabrique={monde.africana} />
-      <Lot nom="sekou" x={19} fabrique={monde.sekou}>
+      <Lot nom="africana" x={0} fabrique={monde.africana} T={T} />
+      <Lot nom="sekou" x={19} fabrique={monde.sekou} T={T}>
         <Drapeau />
       </Lot>
-      <Lot nom="nolo" x={38} fabrique={monde.nolo}>
+      <Lot nom="nolo" x={38} fabrique={monde.nolo} T={T}>
         <Croix />
       </Lot>
-      <Lot nom="ultron" x={56} fabrique={monde.ultron}>
+      <Lot nom="ultron" x={56} fabrique={monde.ultron} T={T}>
         <Orbe />
         <Barres />
         <Balise />
       </Lot>
-      <Lot nom="mariage" x={75} fabrique={monde.mariage}>
+      <Lot nom="mariage" x={75} fabrique={monde.mariage} T={T}>
         <CoeurToit />
         <Ballons />
       </Lot>
-      <Lot nom="services" x={93} fabrique={monde.place}>
+      <Lot nom="services" x={93} fabrique={monde.place} T={T}>
         <Fontaine />
       </Lot>
-      <Lot nom="contact" x={110} fabrique={monde.boutique}>
+      <Lot nom="contact" x={110} fabrique={monde.boutique} T={T}>
         <Curseur />
       </Lot>
       <Voiture couleur={P.jaune} z={8.6} vitesse={3.2} depart={40} />
@@ -530,7 +532,7 @@ function Monde() {
   );
 }
 
-export default function Scene({ pret }) {
+export default function Scene({ pret, langue }) {
   const leger = useMemo(() => {
     const n = navigator;
     return matchMedia('(pointer: coarse)').matches || (n.hardwareConcurrency || 4) < 6;
@@ -545,7 +547,7 @@ export default function Scene({ pret }) {
       style={{ touchAction: 'pan-y' }}
       onCreated={pret}
     >
-      <Monde />
+      <Monde langue={langue} />
     </Canvas>
   );
 }

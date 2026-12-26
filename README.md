@@ -24,6 +24,8 @@ Le site s'ouvre sur une rue en 3D que l'on parcourt en faisant défiler la page.
 
 ## Modifier le contenu
 
-Tous les textes sont dans `app/contenu.js`. Les passages entre crochets sont à compléter. Les images des projets vont dans `public/projets/`.
+Le site existe en français (`/`) et en anglais (`/en/`). Les textes de présentation sont dans `app/contenu.js`, les petits textes de l'interface dans `app/textes.js` : chaque texte y figure dans les deux langues.
+
+Les images et captures des projets vont dans `public/projets/`, les deux CV dans `public/cv/`.
 
 Avant la mise en ligne, passer `brouillon` à `false` dans ce fichier pour autoriser l'indexation par les moteurs de recherche.

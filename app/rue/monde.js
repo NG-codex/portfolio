@@ -155,11 +155,11 @@ function lampadaire(B, halos, x, z, sens) {
 
 /* ---------- Les bâtiments des projets ---------- */
 
-export function africana() {
+export function africana(T) {
   const B = new Batisseur();
-  const T = '#e0734f';
+  const TER = '#e0734f';
   const TS = '#c25a39';
-  B.b(0, 0, -4, 11, 6.4, 8, T).b(0, 6.4, -4, 11.5, 0.35, 8.5, P.papier).b(0, 0, 0.04, 11.1, 0.55, 0.1, TS);
+  B.b(0, 0, -4, 11, 6.4, 8, TER).b(0, 6.4, -4, 11.5, 0.35, 8.5, P.papier).b(0, 0, 0.04, 11.1, 0.55, 0.1, TS);
   for (let i = 0; i < 4; i++) {
     fenetre(B, -3.9 + i * 2.6, 4.15, 1.4, 1.6, { croix: 1, cadre: P.papier, appui: P.papier, eteinte: i === 1 });
   }
@@ -189,11 +189,11 @@ export function africana() {
   return {
     geo: B.fin(),
     boite: [11.6, 8.3, 8.6],
-    enseignes: [{ t: 'Restaurant', p: [0, 7.5, -0.77], w: 6.3, h: 1.15, fond: P.encre, encre: P.jaune }],
+    enseignes: [{ t: T.restaurant, p: [0, 7.5, -0.77], w: 6.3, h: 1.15, fond: P.encre, encre: P.jaune }],
   };
 }
 
-export function sekou() {
+export function sekou(T) {
   const B = new Batisseur();
   const BL = '#1d4ed8';
   const BF = '#12296e';
@@ -225,11 +225,11 @@ export function sekou() {
   return {
     geo: B.fin(),
     boite: [13.4, 11.9, 9.4],
-    enseignes: [{ t: 'École', p: [0, 4.0, 1.02], w: 2.6, h: 0.72, fond: P.jaune, encre: BF }],
+    enseignes: [{ t: T.ecole, p: [0, 4.0, 1.02], w: 2.6, h: 0.72, fond: P.jaune, encre: BF }],
   };
 }
 
-export function nolo() {
+export function nolo(T) {
   const B = new Batisseur();
   const V1 = '#1f9d6b';
   const V2 = '#157a52';
@@ -262,11 +262,11 @@ export function nolo() {
   return {
     geo: B.fin(),
     boite: [10, 8.3, 8],
-    enseignes: [{ t: 'Pharmacie', p: [0, 4.95, 0.14], w: 5.2, h: 0.9, fond: V1, encre: BL }],
+    enseignes: [{ t: T.pharmacie, p: [0, 4.95, 0.14], w: 5.2, h: 0.9, fond: V1, encre: BL }],
   };
 }
 
-export function ultron() {
+export function ultron(T) {
   const B = new Batisseur();
   const N1 = '#22335e';
   const N2 = '#172446';
@@ -291,11 +291,11 @@ export function ultron() {
   return {
     geo: B.fin(),
     boite: [10.9, 9.8, 8.6],
-    enseignes: [{ t: 'Atelier', p: [-2.5, 4.5, 0.07], w: 3.3, h: 0.8, fond: N1, encre: CY }],
+    enseignes: [{ t: T.atelier, p: [-2.5, 4.5, 0.07], w: 3.3, h: 0.8, fond: N1, encre: CY }],
   };
 }
 
-export function mariage() {
+export function mariage(T) {
   const B = new Batisseur();
   const R2 = '#ec947f';
   B.b(0, 0, -4, 12.6, 6.2, 8, P.rose).b(0, 6.2, -4, 13, 0.35, 8.4, P.papier).b(0, 0, 0.04, 12.7, 0.5, 0.1, R2);
@@ -341,11 +341,11 @@ export function mariage() {
   return {
     geo: B.fin(),
     boite: [13.6, 8.6, 9],
-    enseignes: [{ t: 'Salle des fêtes', p: [0, 5.2, 0.02], w: 4.4, h: 0.78, fond: P.rose, encre: P.rougeS }],
+    enseignes: [{ t: T.fete, p: [0, 5.2, 0.02], w: 4.4, h: 0.78, fond: P.rose, encre: P.rougeS }],
   };
 }
 
-export function place() {
+export function place(T) {
   const B = new Batisseur();
   B.b(0, 0, -4.7, 15.5, 0.17, 9.4, '#33466f');
   // Dallage en damier discret
@@ -362,9 +362,9 @@ export function place() {
   // Poteau indicateur des services
   B.c(-4.4, 0.17, -0.9, 0.1, 4.7, P.papier, { seg: 8 }).s(-4.4, 4.95, -0.9, 0.17, P.jaune);
   const panneaux = [
-    ['Site vitrine', P.jaune, P.encre],
-    ['Maquette', P.rouge, P.papier],
-    ['Refonte', P.papier, P.encre],
+    [T.services[0], P.jaune, P.encre],
+    [T.services[1], P.rouge, P.papier],
+    [T.services[2], P.papier, P.encre],
   ];
   const enseignes = panneaux.map(([t, fond, encre], j) => {
     const y = 3.85 - j * 0.85;
@@ -381,7 +381,7 @@ export function place() {
   return { geo: B.fin(), boite: [15.5, 6, 10], enseignes };
 }
 
-export function boutique() {
+export function boutique(T) {
   const B = new Batisseur();
   B.b(0, 0, -4, 10, 6.9, 8, P.papier).b(4.5, 0, 0.02, 1, 6.9, 0.05, P.creme);
   // Barre du navigateur : trois pastilles et l'adresse
@@ -406,8 +406,8 @@ export function boutique() {
     geo: B.fin(),
     boite: [10.9, 8.4, 9],
     enseignes: [
-      { t: 'votre-boutique.fr', p: [1.05, 7.6, 0.17], w: 6.6, h: 0.8, fond: P.encre, pilule: P.papier, encre: P.encre, graisse: 700 },
-      { t: 'Ouvert', p: [3.1, 3.55, 0.225], w: 1.0, h: 0.5, fond: P.papier, encre: P.encre },
+      { t: T.adresse, p: [1.05, 7.6, 0.17], w: 6.6, h: 0.8, fond: P.encre, pilule: P.papier, encre: P.encre, graisse: 700 },
+      { t: T.ouvert, p: [3.1, 3.55, 0.225], w: 1.0, h: 0.5, fond: P.papier, encre: P.encre },
     ],
   };
 }

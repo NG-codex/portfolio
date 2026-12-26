@@ -1,9 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { ui } from './textes';
 
 // Bouton qui passe de la rue en 3D à la version simple, et inversement.
-export default function Bascule() {
+export default function Bascule({ langue }) {
+  const t = ui[langue];
   const [mode, setMode] = useState(null);
 
   useEffect(() => {
@@ -28,9 +30,9 @@ export default function Bascule() {
     dispatchEvent(new Event('rue:mode'));
   };
   return (
-    <button type="button" className="bascule" onClick={change} aria-label={`Passer à la version ${vers === '3d' ? '3D' : 'simple'}`}>
-      <span className="long">Version </span>
-      {vers === '3d' ? '3D' : 'simple'}
+    <button type="button" className="bascule" onClick={change} aria-label={t.passer(vers === '3d' ? '3D' : t.simple)}>
+      {t.version ? <span className="long">{t.version} </span> : null}
+      {vers === '3d' ? '3D' : t.simple}
     </button>
   );
 }
