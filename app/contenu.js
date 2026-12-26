@@ -57,7 +57,7 @@ const projets = [
     lien: '',
   },
   { cle: 'nolo', outils: 'JavaScript, Python', image: '/projets/nolo.webp', taille: [1200, 900], captures: Array(6).fill([780, 1600]), lien: '' },
-  { cle: 'mariage', outils: 'React, Node.js, Supabase', image: '/projets/mariage.svg', taille: [400, 300], dessin: true, lien: '' },
+  { cle: 'mariage', outils: 'React, Node.js, Supabase', image: '/projets/mariage.webp', taille: [1200, 900], captures: Array(6).fill([390, 844]), lien: '' },
   { cle: 'africana', outils: 'Next.js', image: '/projets/africana.svg', taille: [400, 300], dessin: true, lien: '' },
   { cle: 'ultron', outils: 'Python, Vosk, llama.cpp, Piper', image: '/projets/ultron.svg', taille: [400, 300], dessin: true, lien: '' },
 ];
@@ -115,9 +115,10 @@ const langues = {
           "Un assistant vocal en français qui fonctionne sans connexion : il répond à la voix, lance des commandes sur l'ordinateur et demande confirmation avant les actions sensibles.",
       },
       mariage: {
-        titre: 'Application de mariage',
+        titre: 'Ngweha, application de mariage',
         texte:
           "Pendant la fête, les invités partagent photos, vidéos et messages audio depuis leur table. À l'entrée, un QR code enregistre chaque arrivée, et les mariés retrouvent tout dans un tableau de bord.",
+        legendes: ["QR code de l'invité", 'Fil de souvenirs : vœu vocal', 'Boîte à vœux des mariés', 'Annonce envoyée aux invités', "Scanner d'entrée du vigile", 'Entrée validée'],
       },
     },
     contacts: [
@@ -179,9 +180,10 @@ const langues = {
           'A French-speaking voice assistant that works offline: it answers by voice, runs commands on the computer and asks for confirmation before sensitive actions.',
       },
       mariage: {
-        titre: 'Wedding app',
+        titre: 'Ngweha, wedding app',
         texte:
           'During the party, guests share photos, videos and voice messages from their table. At the entrance, a QR code records each arrival, and the couple finds everything in one dashboard.',
+        legendes: ["Guest's QR code", 'Memories feed: voice wish', "Couple's wish box", 'Announcement sent to guests', 'Door scanner for security staff', 'Entry validated'],
       },
     },
     contacts: [
