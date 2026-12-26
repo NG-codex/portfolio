@@ -31,7 +31,7 @@ export const ui = {
     plan: 'Arrêts de la rue',
     arrets: { accueil: 'Accueil', africana: 'Africana', sekou: 'Sekou', nolo: 'Nolo', ultron: 'Ultron', mariage: 'Mariage', services: 'Services', apropos: 'À propos', contact: 'Contact' },
     // Les enseignes de la rue en 3D
-    enseignes: { restaurant: 'Restaurant', ecole: 'École', pharmacie: 'Pharmacie', atelier: 'Atelier', fete: 'Salle des fêtes', services: ['Site vitrine', 'Maquette', 'Refonte'], ouvert: 'Ouvert', adresse: 'votre-boutique.fr' },
+    enseignes: { restaurant: 'Restaurant', ecole: 'École', pharmacie: 'Pharmacie', atelier: 'Atelier', fete: 'Salle des fêtes', services: ['Application', 'Site vitrine', 'Refonte'], ouvert: 'Ouvert', adresse: 'votre-boutique.fr' },
   },
   en: {
     sauter: 'Skip to content',
@@ -62,6 +62,6 @@ export const ui = {
     passer: (v) => `Switch to the ${v} version`,
     plan: 'Stops along the street',
     arrets: { accueil: 'Home', africana: 'Africana', sekou: 'Sekou', nolo: 'Nolo', ultron: 'Ultron', mariage: 'Wedding', services: 'Services', apropos: 'About', contact: 'Contact' },
-    enseignes: { restaurant: 'Restaurant', ecole: 'School', pharmacie: 'Pharmacy', atelier: 'Workshop', fete: 'Event hall', services: ['Website', 'Mockup', 'Redesign'], ouvert: 'Open', adresse: 'your-shop.com' },
+    enseignes: { restaurant: 'Restaurant', ecole: 'School', pharmacie: 'Pharmacy', atelier: 'Workshop', fete: 'Event hall', services: ['Web app', 'Website', 'Redesign'], ouvert: 'Open', adresse: 'your-shop.com' },
   },
 };

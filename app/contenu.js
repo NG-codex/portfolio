@@ -40,16 +40,25 @@ const langues = {
       metier: 'Développeur web freelance',
       titre: 'Votre vitrine, aussi soignée en ligne que dans la rue.',
       intro:
-        'Je crée des sites pour les commerces, restaurants et indépendants. Vos clients vous trouvent, comprennent votre offre et vous contactent en quelques secondes, depuis leur téléphone.',
+        "Je conçois et développe des sites et des applications web sur mesure pour les entreprises, les professionnels et les particuliers : fiables, rapides et pensés d'abord pour le téléphone.",
       aPropos: [
         "Développeur web full-stack freelance basé au Cameroun, je conçois et développe des applications web sur mesure pour les entreprises, les professionnels et les particuliers.",
         "De l'analyse des besoins à la mise en production, je prends en charge chaque étape du développement pour livrer des solutions fiables, performantes et adaptées à vos objectifs.",
       ],
     },
     services: [
-      { titre: 'Maquette avant de vous engager', texte: 'Vous voyez votre futur site sur votre téléphone avant de décider.' },
-      { titre: 'Site vitrine', texte: 'Un site qui présente votre activité et donne envie de vous appeler.' },
-      { titre: 'Refonte', texte: 'Votre site actuel, repris pour être lisible sur téléphone et rapide à charger.' },
+      {
+        titre: 'Application web sur mesure',
+        texte: "Un outil construit pour votre activité : gestion, suivi, espace client. De l'analyse des besoins à la mise en production.",
+      },
+      {
+        titre: 'Site vitrine',
+        texte: 'Un site qui présente votre activité avec clarté et donne envie de vous contacter. Vous validez une maquette avant le développement.',
+      },
+      {
+        titre: 'Refonte et évolution',
+        texte: 'Votre site ou votre application repris pour gagner en fiabilité, en rapidité et en confort sur téléphone.',
+      },
     ],
     projets: {
       africana: {
@@ -93,16 +102,25 @@ const langues = {
       metier: 'Freelance web developer',
       titre: 'Your shopfront, as polished online as on the street.',
       intro:
-        'I build websites for shops, restaurants and independent professionals. Your customers find you, understand what you offer and get in touch within seconds, from their phone.',
+        'I design and build custom websites and web applications for businesses, professionals and individuals: reliable, fast and designed for the phone first.',
       aPropos: [
         'A freelance full-stack web developer based in Cameroon, I design and build custom web applications for businesses, professionals and individuals.',
         'From needs analysis to production release, I handle every stage of development to deliver reliable, high-performing solutions that fit your goals.',
       ],
     },
     services: [
-      { titre: 'A mockup before you commit', texte: 'You see your future site on your own phone before deciding.' },
-      { titre: 'Showcase website', texte: 'A site that presents your business and makes people want to call you.' },
-      { titre: 'Redesign', texte: 'Your current site, rebuilt to be readable on a phone and fast to load.' },
+      {
+        titre: 'Custom web application',
+        texte: 'A tool built for your business: management, tracking, client area. From needs analysis to production release.',
+      },
+      {
+        titre: 'Showcase website',
+        texte: 'A site that presents your business clearly and makes people want to get in touch. You approve a mockup before development starts.',
+      },
+      {
+        titre: 'Redesign and upgrades',
+        texte: 'Your site or application reworked to be more reliable, faster and more comfortable on a phone.',
+      },
     ],
     projets: {
       africana: {
