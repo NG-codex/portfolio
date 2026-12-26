@@ -53,6 +53,20 @@ export const projets = [
     lien: '',
     image: '/projets/nolo.webp',
   },
+  {
+    titre: 'Ultron, assistant vocal',
+    texte:
+      "Un assistant vocal en français qui fonctionne entièrement en local, sans cloud. Il répond à la voix, lance des commandes sur l'ordinateur et demande confirmation avant les actions sensibles. Python, Vosk, llama.cpp et Piper.",
+    lien: '',
+    image: '/projets/ultron.svg',
+  },
+  {
+    titre: 'Application de mariage',
+    texte:
+      "Les invités partagent photos, vidéos et messages audio depuis leur table, réagissent et commentent. À l'entrée, un QR code enregistre leur arrivée. Un tableau de bord réunit le tout. React, Node.js et Supabase.",
+    lien: '',
+    image: '/projets/mariage.svg',
+  },
 ];
 
 // Exemple : { nom: 'E-mail', texte: 'bonjour@exemple.fr', lien: 'mailto:bonjour@exemple.fr' }
