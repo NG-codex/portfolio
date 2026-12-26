@@ -21,6 +21,7 @@ Le site s'ouvre sur une rue en 3D que l'on parcourt en faisant défiler la page.
 - La version simple (sans 3D) s'affiche d'elle-même si le navigateur n'a pas WebGL, si le visiteur a demandé moins d'animations, si l'écran est très bas ou si l'appareil peine. Le bouton « Version simple » de l'en-tête permet aussi d'y passer.
 - Le code de la rue est dans `app/rue/` : `monde.js` dessine les bâtiments, `Scene.jsx` gère la lumière et les animations, `camera.js` règle le cadrage de chaque arrêt.
 - `app/Rue.jsx` relie le défilement de la page à la caméra.
+- Les bâtiments réagissent à l'arrivée (cloche, confettis, rideau de l'atelier), des passants et un guide animent la rue, et le parcours se termine à l'intérieur de la boutique. Sur un appareil modeste, il y a moins de figurants.
 
 ## Modifier le contenu
 

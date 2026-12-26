@@ -183,6 +183,11 @@ export function africana(T) {
       B.b(x + s * 0.9, 0.16, 1.9, 0.42, 0.45, 0.42, P.jaune).b(x + s * 1.08, 0.61, 1.9, 0.07, 0.5, 0.42, P.jaune);
     }
   }
+  // Cheminée (la fumée est animée dans la scène) et deux clients attablés
+  B.b(3.6, 6.75, -3.2, 0.8, 1.3, 0.8, TS).b(3.6, 8.05, -3.2, 1.0, 0.15, 1.0, P.papier);
+  for (const [x, c] of [[-4.2, '#1d4ed8'], [2.4, P.vert]]) {
+    B.c(x, 0.61, 1.9, 0.2, 0.62, c, { r2: 0.17, seg: 8 }).s(x, 1.42, 1.9, 0.19, '#7a4a2a', { seg: 8 });
+  }
   // Ardoise du menu
   B.b(1.5, 0.16, 1.05, 0.8, 1.15, 0.08, P.encre).b(1.5, 0.16, 1.0, 0.9, 0.08, 0.3, P.bois);
   for (let i = 0; i < 4; i++) B.b(1.5 - (i % 2) * 0.06, 1.0 - i * 0.17, 1.1, 0.5 - (i % 2) * 0.12, 0.05, 0.02, P.papier);
@@ -202,8 +207,6 @@ export function sekou(T) {
   B.b(0, 0, 0.3, 3.8, 8, 1.4, BL).b(0, 6.05, 0.32, 3.9, 0.16, 1.46, P.jaune);
   B.g(prisme([[-2.15, 0], [2.15, 0], [0, 1.5]], 1.6), BF, { p: [0, 8, -0.45] });
   B.d(0, 7.05, 1.02, 0.94, 0.08, BF, { seg: 28 }).d(0, 7.05, 1.05, 0.8, 0.08, P.papier, { seg: 28 });
-  B.b(0, 7.05, 1.11, 0.07, 0.58, 0.03, P.encre);
-  B.g(new THREE.BoxGeometry(0.07, 0.42, 0.03), P.encre, { p: [0.17, 7.16, 1.11], r: [0, 0, -1.05] });
   B.d(0, 7.05, 1.12, 0.07, 0.04, P.rouge, { seg: 10 });
   // Porte et perron
   B.b(0, 0.5, 1.03, 2.3, 3.0, 0.1, BF);
@@ -220,7 +223,13 @@ export function sekou(T) {
   }
   // Mât du drapeau, marelle, banc
   B.c(0, 9.5, 0.35, 0.05, 2.3, P.papier, { seg: 6 }).s(0, 11.85, 0.35, 0.1, P.jaune);
-  for (let k = 0; k < 6; k++) B.b(3.4 + k * 0.56, 0.16, 2.2, 0.5, 0.012, 0.5, k % 2 ? P.jaune : P.papier);
+  for (let k = 0; k < 5; k++) B.b(-6.1 + k * 0.56, 0.16, 2.3, 0.5, 0.012, 0.5, k % 2 ? P.jaune : P.papier);
+  // Clocheton sur le toit (la cloche est animée dans la scène)
+  for (const x of [3.5, 4.7]) B.b(x, 6.7, -1, 0.12, 1.4, 0.12, BF);
+  B.b(4.1, 8.1, -1, 1.6, 0.14, 0.3, BF);
+  // Panneau d'affichage : l'écran montre un vrai aperçu de Sekou
+  for (const x of [3.05, 5.75]) B.b(x, 0.16, 2.5, 0.12, 0.9, 0.12, P.acier);
+  B.b(4.4, 1.0, 2.5, 3.3, 2.75, 0.14, P.encre);
   banc(B, -4.4, 1.0);
   return {
     geo: B.fin(),
@@ -258,7 +267,9 @@ export function nolo(T) {
   for (const x of [-4.3, 4.45]) {
     B.b(x, 0.16, 0.5, 0.75, 0.5, 0.5, V2).i(x - 0.12, 0.98, 0.5, 0.4, P.vertC).i(x + 0.2, 0.9, 0.5, 0.33, P.vert);
   }
-  banc(B, -1.7, 1.25);
+  banc(B, 0.4, 1.25);
+  // Borne : l'écran montre un vrai aperçu de Nolo
+  B.b(-3.9, 0.16, 2.4, 1.0, 0.22, 0.5, V2).b(-3.9, 0.38, 2.4, 1.45, 2.86, 0.16, P.encre);
   return {
     geo: B.fin(),
     boite: [10, 8.3, 8],
@@ -274,9 +285,11 @@ export function ultron(T) {
   B.b(0, 0, -4, 10.6, 6.2, 8, N1).b(0, 6.2, -4, 10.9, 0.3, 8.3, N2).b(0, 0, 0.04, 10.7, 0.6, 0.1, N2);
   B.b(0, 5.3, 0.06, 10.62, 0.12, 0.12, CY, { cle: 'neon' });
   // Porte de garage entrouverte
-  B.b(-2.5, 0, 0.06, 4.4, 3.95, 0.12, N2).b(-2.5, 0.16, 0.1, 4.0, 0.84, 0.06, P.nuit);
-  for (let k = 0; k < 6; k++) B.b(-2.5, 1.0 + k * 0.46, 0.14, 4.0, 0.4, 0.08, k % 2 ? '#2c4175' : '#364c85');
-  B.b(-2.5, 0.94, 0.16, 4.0, 0.07, 0.08, CY, { cle: 'neon' });
+  B.b(-2.5, 0, 0.06, 4.4, 3.95, 0.12, N2).b(-2.5, 0.16, 0.1, 4.0, 3.6, 0.04, '#0a1020', { cle: 'neon' });
+  // L'intérieur de l'atelier : établi, écran, petite orbe (la porte est animée dans la scène)
+  B.b(-2.5, 0.16, 0.13, 4.0, 0.05, 0.02, CY, { cle: 'neon' }).b(-3.4, 0.21, 0.13, 1.6, 0.9, 0.02, '#22335e', { cle: 'neon' });
+  B.b(-3.4, 1.2, 0.13, 1.1, 0.7, 0.02, CY, { cle: 'neon' }).d(-1.5, 1.7, 0.14, 0.55, 0.02, '#7fe3f7', { cle: 'neon', seg: 24 });
+  B.d(-1.5, 1.7, 0.15, 0.3, 0.02, '#e6fbff', { cle: 'neon', seg: 20 }).b(-1.5, 0.21, 0.13, 0.12, 0.95, 0.02, '#22335e', { cle: 'neon' });
   // Écran des barres sonores (les barres sont animées dans la scène)
   B.b(2.9, 1.45, 0.07, 3.9, 2.6, 0.14, N2).b(2.9, 1.6, 0.13, 3.6, 2.3, 0.04, P.nuit);
   fenetre(B, 1.9, 4.3, 1.3, 0.62, { cadre: N2 });
@@ -338,6 +351,8 @@ export function mariage(T) {
   }
   guirlande([-6.7, 4.4, 2.7], [6.7, 4.4, 2.7], 30, 0.55);
   for (const x of [-6.0, 6.0]) pot(B, x, 0.6, P.papier, 0.9);
+  // Totem : l'écran montre l'invitation Ngweha
+  B.b(5.2, 0.16, 2.5, 1.0, 0.22, 0.5, '#4a150a').b(5.2, 0.38, 2.5, 1.45, 2.98, 0.16, '#4a150a');
   return {
     geo: B.fin(),
     boite: [13.6, 8.6, 9],
@@ -383,7 +398,10 @@ export function place(T) {
 
 export function boutique(T) {
   const B = new Batisseur();
-  B.b(0, 0, -4, 10, 6.9, 8, P.papier).b(4.5, 0, 0.02, 1, 6.9, 0.05, P.creme);
+  // Les murs : la boutique est creuse, on y entre à la fin du parcours.
+  B.b(-1.475, 0, -0.15, 7.05, 6.9, 0.3, P.papier).b(4.575, 0, -0.15, 0.85, 6.9, 0.3, P.papier).b(3.1, 4.95, -0.15, 2.1, 1.95, 0.3, P.papier);
+  B.b(-4.85, 0, -4, 0.3, 6.9, 8, P.papier).b(4.85, 0, -4, 0.3, 6.9, 8, P.papier).b(0, 0, -7.85, 10, 6.9, 0.3, P.papier);
+  B.b(4.575, 0, 0.02, 0.85, 6.9, 0.05, P.creme);
   // Barre du navigateur : trois pastilles et l'adresse
   B.b(0, 6.9, -4, 10.3, 1.4, 8.3, P.encre);
   [P.rouge, P.jaune, P.verre].forEach((c, i) => B.d(-4.35 + i * 0.6, 7.6, 0.2, 0.2, 0.1, c, { seg: 18 }));
@@ -396,20 +414,84 @@ export function boutique(T) {
   B.g(new THREE.TorusGeometry(0.16, 0.05, 6, 12), P.papier, { p: [-2.1, 1.64, 0.38] });
   B.c(-1.45, 1.38, 0.38, 0.2, 0.95, P.encre).c(-1.45, 1.66, 0.38, 0.215, 0.3, P.jaune).c(-1.45, 2.33, 0.38, 0.09, 0.3, P.encre);
   B.c(-0.25, 1.38, 0.38, 0.22, 0.34, P.rouge, { r2: 0.28, seg: 10 }).i(-0.25, 2.0, 0.38, 0.36, P.vert).i(-0.1, 2.3, 0.38, 0.22, P.vertC);
-  // Porte rouge
-  B.b(3.1, 0, 0.07, 2.3, 5.0, 0.14, P.rougeS).b(3.1, 0.12, 0.14, 2.0, 4.75, 0.08, P.rouge);
-  B.b(3.1, 2.0, 0.2, 1.3, 2.4, 0.04, 0, { cle: 'vitreA' }).s(3.86, 1.75, 0.24, 0.12, P.jaune);
+  // Encadrement de la porte (le battant est animé dans la scène)
+  B.b(1.98, 0, 0.07, 0.16, 5.0, 0.14, P.rougeS).b(4.22, 0, 0.07, 0.16, 5.0, 0.14, P.rougeS).b(3.1, 4.87, 0.07, 2.4, 0.16, 0.14, P.rougeS);
   B.b(3.1, 0.16, 0.55, 2.7, 0.12, 0.9, P.creme);
   pot(B, 1.45, 0.6, P.jaune);
   pot(B, 4.75, 0.6, P.jaune, 0.85);
+
+  // L'intérieur, éclairé : matière sans ombre, teintes chaudes.
+  const I = { cle: 'neon' };
+  B.b(0, 0.02, -4, 9.4, 0.06, 7.4, '#c98a4a', I).b(0, 6.84, -4, 9.4, 0.06, 7.4, '#fff6e2', I);
+  B.b(0, 0.08, -7.66, 9.4, 6.76, 0.06, '#fff1d6', I).b(-4.66, 0.08, -4, 0.06, 6.76, 7.4, '#f4dfba', I).b(4.66, 0.08, -4, 0.06, 6.76, 7.4, '#f4dfba', I);
+  B.b(-1.475, 0.08, -0.34, 6.4, 6.76, 0.06, '#efd8b0', I).b(4.44, 0.08, -0.34, 0.5, 6.76, 0.06, '#efd8b0', I);
+  for (let k = 0; k < 6; k++) B.b(-4.0 + k * 1.6, 0.085, -4, 0.04, 0.005, 7.4, '#b57a3c', I);
+  B.c(1.6, 0.09, -3.2, 1.7, 0.02, P.rouge, { ...I, seg: 28 }).c(1.6, 0.1, -3.2, 1.25, 0.02, '#f6b3a5', { ...I, seg: 28 });
+  // Comptoir, sonnette, ordinateur, plante
+  B.b(-1.2, 0.08, -5.4, 4.6, 1.15, 1.0, '#b9791a', I).b(-1.2, 1.23, -5.4, 4.9, 0.12, 1.2, '#8a5a14', I);
+  B.b(-1.2, 0.3, -4.89, 4.2, 0.7, 0.02, '#d39a3a', I);
+  B.s(0.2, 1.45, -5.2, 0.15, P.jaune, I).b(-2.5, 1.35, -5.4, 0.95, 0.04, 0.62, P.encre, I);
+  B.g(new THREE.BoxGeometry(0.95, 0.62, 0.04), P.encre, { p: [-2.5, 1.68, -5.74], r: [-0.25, 0, 0], ...I });
+  B.g(new THREE.BoxGeometry(0.83, 0.5, 0.02), '#7fe3f7', { p: [-2.5, 1.69, -5.71], r: [-0.25, 0, 0], ...I });
+  B.c(0.85, 1.35, -5.5, 0.17, 0.3, P.rouge, { ...I, r2: 0.22, seg: 10 }).i(0.85, 1.95, -5.5, 0.34, P.vert, I).i(0.98, 2.22, -5.5, 0.2, P.vertC, I);
+  // Cadre du portrait (la photo est posée dans la scène) et suspensions
+  B.b(-1.2, 3.05, -7.58, 2.3, 2.3, 0.1, '#d6a02e', I);
+  for (const x of [-3.2, 0.8]) B.b(x, 5.35, -4.6, 0.03, 1.5, 0.03, P.encre, I).c(x, 4.95, -4.6, 0.5, 0.4, P.jaune, { ...I, r2: 0.12, seg: 14 });
+  // Étagères : une boîte par projet
+  for (let e = 0; e < 3; e++) {
+    B.b(4.35, 1.5 + e * 1.3, -4.2, 0.55, 0.08, 4.6, '#8a5a14', I);
+    ['#1d4ed8', '#1f9d6b', P.rose, '#e0734f', '#22335e'].forEach((c, k) => {
+      B.b(4.35, 1.58 + e * 1.3, -6.1 + ((k + e) % 5) * 0.92, 0.4, 0.5 + ((k * 2 + e) % 3) * 0.14, 0.62, c, I);
+    });
+  }
+  // Plante verte dans l'angle
+  B.c(-3.9, 0.08, -6.9, 0.36, 0.7, P.rouge, { ...I, r2: 0.46, seg: 10 }).i(-3.9, 1.6, -6.9, 0.75, P.vert, I).i(-3.6, 2.3, -6.8, 0.5, P.vertC, I).i(-4.1, 2.5, -7.0, 0.42, P.vertS, I);
   return {
     geo: B.fin(),
     boite: [10.9, 8.4, 9],
     enseignes: [
       { t: T.adresse, p: [1.05, 7.6, 0.17], w: 6.6, h: 0.8, fond: P.encre, pilule: P.papier, encre: P.encre, graisse: 700 },
-      { t: T.ouvert, p: [3.1, 3.55, 0.225], w: 1.0, h: 0.5, fond: P.papier, encre: P.encre },
+      { t: T.nom, p: [-1.2, 2.72, -7.5], w: 3.0, h: 0.42, fond: '#fff1d6', encre: P.encre, eclaire: true },
     ],
   };
+}
+
+// Le battant de la porte de la boutique : charnière à gauche, à l'origine.
+export function porteBoutique() {
+  const B = new Batisseur();
+  B.b(1.0, 0.12, 0, 2.0, 4.75, 0.1, P.rouge).b(1.0, 0.12, 0.052, 1.7, 0.6, 0.01, P.rougeS);
+  B.b(1.0, 2.0, 0.06, 1.3, 2.4, 0.04, 0, { cle: 'vitreA' }).s(1.76, 1.75, 0.1, 0.12, P.jaune);
+  return B.fin();
+}
+
+// Le rideau de fer de l'atelier, base à l'origine.
+export function porteGarage() {
+  const B = new Batisseur();
+  for (let k = 0; k < 8; k++) B.b(0, k * 0.45, 0, 4.0, 0.42, 0.08, k % 2 ? '#2c4175' : '#364c85');
+  B.b(0, -0.06, 0.02, 4.0, 0.07, 0.1, '#4fd2ee', { cle: 'neon' });
+  return B.fin();
+}
+
+// Un passant : corps, tête ; les jambes sont animées à part.
+export function passant(habit, peau) {
+  const B = new Batisseur();
+  B.c(0, 0.62, 0, 0.21, 0.78, habit, { r2: 0.17, seg: 8 }).s(0, 1.6, 0, 0.19, peau, { seg: 8 });
+  return B.fin().corps;
+}
+
+// La moto-taxi : deux roues, un pilote en gilet jaune, un passager.
+export function moto() {
+  const B = new Batisseur();
+  for (const x of [-0.75, 0.75]) B.d(x, 0.34, 0, 0.34, 0.14, P.nuit, { seg: 14 }).d(x, 0.34, 0.08, 0.13, 0.04, P.creme, { seg: 8 });
+  B.b(0, 0.42, 0, 1.3, 0.3, 0.28, P.rouge).b(-0.25, 0.72, 0, 0.95, 0.12, 0.3, P.nuit);
+  B.g(new THREE.BoxGeometry(0.08, 0.75, 0.08), P.acier, { p: [0.68, 0.72, 0], r: [0, 0, -0.35] });
+  B.b(0.82, 1.06, 0, 0.08, 0.06, 0.62, P.nuit).s(0.92, 0.78, 0, 0.1, '#fff3c4', { cle: 'neon', seg: 8 });
+  // Pilote et passager
+  B.c(0.05, 0.78, 0, 0.19, 0.62, P.jaune, { r2: 0.16, seg: 8 }).s(0.08, 1.56, 0, 0.19, P.rouge, { seg: 8 });
+  B.g(new THREE.BoxGeometry(0.55, 0.09, 0.09), P.jaune, { p: [0.4, 1.12, 0.17], r: [0, 0, -0.3] });
+  B.g(new THREE.BoxGeometry(0.55, 0.09, 0.09), P.jaune, { p: [0.4, 1.12, -0.17], r: [0, 0, -0.3] });
+  B.c(-0.45, 0.78, 0, 0.18, 0.58, '#1d4ed8', { r2: 0.15, seg: 8 }).s(-0.45, 1.5, 0, 0.18, '#7a4a2a', { seg: 8 });
+  return B.fin();
 }
 
 /* ---------- Le décor : chaussée, maisons voisines, mobilier, horizon ---------- */
@@ -471,6 +553,13 @@ export function decor() {
   for (const x of [27.5, 65.3, 101.5, 139]) arbre(B, x, 11.9, 0.8 + r() * 0.25);
   banc(B, 30, 0.9);
   banc(B, 66, 0.9);
+  // Charrette d'un vendeur ambulant
+  B.b(68.9, 0.5, 1.7, 1.7, 0.5, 0.9, P.bois).b(68.9, 1.0, 1.7, 1.8, 0.06, 1.0, P.papier);
+  for (const dx of [-0.55, 0.55]) B.d(68.9 + dx, 0.42, 2.18, 0.28, 0.08, P.nuit, { seg: 12 });
+  B.c(68.9, 1.06, 1.7, 0.04, 1.5, P.papier, { seg: 6 }).c(68.9, 2.5, 1.7, 1.2, 0.5, P.jaune, { r2: 0.04, seg: 8 });
+  [P.rouge, P.jaune, P.vert, P.rouge, P.jaune].forEach((c, k) => B.s(68.35 + k * 0.28, 1.17, 1.7 + (k % 2) * 0.2, 0.13, c, { seg: 6 }));
+  // Reflets des vitrines sur la chaussée, la nuit
+  for (const x of [0, 19, 38, 57.5, 76, 110]) halos.push([x, 0.03, 5.4, 9, 'h']);
   // Horizon : deux rangées de silhouettes
   for (let x = -110; x < 230; ) {
     const w = 5 + r() * 5;

@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { FOV, pose } from './camera';
 import { quitter } from '../Rue';
 import { ui } from '../textes';
-import { aller, etat } from './etat';
+import { aller, etat, presence } from './etat';
 import * as monde from './monde';
 
 const { P } = monde;
@@ -25,6 +25,9 @@ const MAT = {
   sol: new THREE.MeshLambertMaterial({ color: P.encre }),
   nuage: new THREE.MeshBasicMaterial({ fog: false }),
   disque: new THREE.MeshBasicMaterial({ color: '#fff0bd', fog: false }),
+  aiguille: new THREE.MeshBasicMaterial({ color: P.encre }),
+  jambe: new THREE.MeshLambertMaterial({ color: P.nuit }),
+  cloche: new THREE.MeshLambertMaterial({ color: P.jaune }),
   etoiles: new THREE.PointsMaterial({ color: P.papier, size: 2.2, sizeAttenuation: false, transparent: true, opacity: 0, fog: false, depthWrite: false }),
 };
 const enseignes = new Set();
@@ -68,7 +71,10 @@ const CIEL = new THREE.ShaderMaterial({
 
 /* ---------- Le chef d'orchestre : caméra, lumière, heure du jour ---------- */
 
-const POSE = { cible: new THREE.Vector3(), position: new THREE.Vector3(), cx: 0.5, cy: 0.5, d: 0 };
+const POSE = { cible: new THREE.Vector3(), position: new THREE.Vector3(), cx: 0.5, cy: 0.5, d: 0, dist: 30, fov: FOV };
+const DROITE = new THREE.Vector3();
+const HAUT = new THREE.Vector3(0, 1, 0);
+const borne = (x) => Math.min(1, Math.max(-1, x));
 
 // Si l'appareil peine, on allège d'abord l'image, puis on revient à la version simple.
 function Vigie() {
@@ -103,17 +109,43 @@ function Chef() {
   const p = useRef(etat.p);
   const nuit = useRef(false);
 
+  const vue = useRef({ x: 0, y: 0 });
+
   useEffect(() => {
     scene.add(soleil.current.target);
-    return () => document.documentElement.classList.remove('nuit');
+    // La vue suit légèrement la souris, ou l'inclinaison du téléphone.
+    const bouge = (e) => {
+      if (e.pointerType !== 'mouse') return;
+      etat.sx = (e.clientX / innerWidth) * 2 - 1;
+      etat.sy = (e.clientY / innerHeight) * 2 - 1;
+    };
+    const penche = (e) => {
+      if (e.gamma == null || e.beta == null) return;
+      etat.sx = borne(e.gamma / 28);
+      etat.sy = borne((e.beta - 45) / 32);
+    };
+    addEventListener('pointermove', bouge);
+    addEventListener('deviceorientation', penche);
+    return () => {
+      removeEventListener('pointermove', bouge);
+      removeEventListener('deviceorientation', penche);
+      document.documentElement.classList.remove('nuit');
+    };
   }, [scene]);
 
   useFrame((_, dt) => {
     p.current += (etat.p - p.current) * (1 - Math.exp(-Math.min(dt, 0.1) * 4.2));
     const { width: W, height: H } = size;
+    etat.pl = p.current;
     pose(p.current, W / H, POSE);
-    camera.position.copy(POSE.position);
+    const k = Math.min(1, dt * 3);
+    vue.current.x += (etat.sx - vue.current.x) * k;
+    vue.current.y += (etat.sy - vue.current.y) * k;
+    DROITE.subVectors(POSE.cible, POSE.position).cross(HAUT).normalize();
+    camera.position.copy(POSE.position).addScaledVector(DROITE, vue.current.x * POSE.dist * 0.028);
+    camera.position.y = Math.max(0.8, camera.position.y - vue.current.y * POSE.dist * 0.012);
     camera.lookAt(POSE.cible);
+    camera.fov = POSE.fov;
     camera.setViewOffset(W, H, -(POSE.cx - 0.5) * W, -(POSE.cy - 0.5) * H, W, H);
 
     const d = POSE.d;
@@ -190,10 +222,11 @@ function Maillages({ geo }) {
 function Enseigne({ spec }) {
   const mat = useMemo(() => {
     const map = monde.texEnseigne(spec);
+    if (spec.eclaire) return new THREE.MeshBasicMaterial({ map });
     return new THREE.MeshLambertMaterial({ map, emissive: '#ffffff', emissiveMap: map, emissiveIntensity: 0 });
   }, [spec]);
   useEffect(() => {
-    enseignes.add(mat);
+    if (!spec.eclaire) enseignes.add(mat);
     return () => {
       enseignes.delete(mat);
       mat.map.dispose();
@@ -210,15 +243,22 @@ function Enseigne({ spec }) {
 const INVISIBLE = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
 
 // Un bâtiment cliquable : il mène à la fiche du projet.
-function Lot({ nom, x, fabrique, T, children }) {
+function Lot({ nom, x, rang = 0, fabrique, T, children }) {
   const { geo, boite, enseignes: liste } = useMemo(() => fabrique(T), [fabrique, T]);
   const groupe = useRef();
   const survol = useRef(0);
   const cible = useRef(0);
-  useFrame((_, dt) => {
+  const ne = useRef(null);
+  const images = useRef(0);
+  useFrame(({ clock }, dt) => {
     survol.current += (cible.current - survol.current) * Math.min(1, dt * 9);
     const s = 1 + survol.current * 0.025;
-    groupe.current.scale.set(s, s, s);
+    // Entrée en scène : chaque bâtiment pousse à son tour, avec un léger rebond.
+    // On attend quelques images : la toute première est lente, le temps de préparer la scène.
+    if (ne.current === null && ++images.current > 3) ne.current = clock.elapsedTime + 0.2 + rang * 0.16;
+    const u = ne.current === null ? 0 : Math.min(1, Math.max(0, (clock.elapsedTime - ne.current) / 0.8));
+    const m = u >= 1 ? 1 : Math.max(0.001, 1 + 2.4 * (u - 1) ** 3 + 1.4 * (u - 1) ** 2);
+    groupe.current.scale.set(s, s * m, s);
   });
   const sur = (v) => (e) => {
     e.stopPropagation();
@@ -226,7 +266,7 @@ function Lot({ nom, x, fabrique, T, children }) {
     document.body.style.cursor = v ? 'pointer' : '';
   };
   return (
-    <group ref={groupe} position={[x, 0, 0]}>
+    <group ref={groupe} position={[x, 0, 0]} scale={[1, 0.001, 1]}>
       <Maillages geo={geo} />
       {liste.map((s) => (
         <Enseigne key={s.t} spec={s} />
@@ -270,15 +310,25 @@ function Drapeau() {
   useFrame(({ clock }) => {
     const t = clock.elapsedTime;
     g.current.rotation.y = Math.sin(t * 1.7) * 0.28 + Math.sin(t * 4.1) * 0.06;
+    g.current.position.y = 10.45 + presence(1) * 1.25;
   });
   return <mesh ref={g} geometry={geo} material={MAT.corps} position={[0.05, 11.7, 0.35]} castShadow />;
 }
 
 function Croix() {
+  const tex = useMemo(() => monde.texHalo(), []);
+  const halo = useRef();
   useFrame(({ clock }) => {
-    MAT.croix.emissiveIntensity = etat.n * (0.75 + Math.sin(clock.elapsedTime * 2.4) * 0.25);
+    const force = Math.max(etat.n, presence(2)) * (0.75 + Math.sin(clock.elapsedTime * 2.6) * 0.25);
+    MAT.croix.emissiveIntensity = force;
+    halo.current.opacity = force * 0.5;
   });
-  return <Halo couleur="#2fe39a" taille={7} base={0} nuit={0.5} position={[0, 7.2, -0.9]} />;
+  return (
+    <mesh position={[0, 7.2, -0.9]}>
+      <planeGeometry args={[7, 7]} />
+      <meshBasicMaterial ref={halo} map={tex} color="#2fe39a" transparent blending={THREE.AdditiveBlending} depthWrite={false} fog={false} />
+    </mesh>
+  );
 }
 
 function Orbe() {
@@ -288,8 +338,9 @@ function Orbe() {
   const coeur = useRef();
   useFrame(({ clock }) => {
     const t = clock.elapsedTime;
-    g.current.position.y = 8.45 + Math.sin(t * 1.3) * 0.13;
-    anneau.current.rotation.set(1.2 + Math.sin(t * 0.5) * 0.2, t * 0.7, 0);
+    const a = presence(5);
+    g.current.position.y = 8.45 + Math.sin(t * 1.3) * 0.13 + a * 0.55;
+    anneau.current.rotation.set(1.2 + Math.sin(t * 0.5) * 0.2, t * (0.7 + a * 1.6), 0);
     anneau2.current.rotation.set(0.5, -t * 0.45, 1.1);
     const s = 1 + Math.sin(t * 2.3) * 0.035;
     coeur.current.scale.set(s, s, s);
@@ -407,6 +458,7 @@ function Curseur() {
     const t = clock.elapsedTime;
     g.current.position.y = 1.55 + Math.sin(t * 2) * 0.09;
     g.current.position.z = 1.15 + Math.sin(t * 2 + 1) * 0.06;
+    g.current.scale.setScalar(Math.max(0.001, 1 - lisse(etat.pl, 7.05, 7.3)));
   });
   return (
     <group ref={g} position={[4.15, 1.55, 1.15]} rotation={[0, -0.25, 0]}>
@@ -457,9 +509,9 @@ function Nuages() {
   ));
 }
 
-function Voiture({ couleur, z, vitesse, depart }) {
+function Voiture({ couleur, z, vitesse, depart, moto = false }) {
   const g = useRef();
-  const geo = useMemo(() => monde.taxi(couleur), [couleur]);
+  const geo = useMemo(() => (moto ? monde.moto() : monde.taxi(couleur)), [couleur, moto]);
   useFrame(({ clock }) => {
     const L = 250;
     const x = (((clock.elapsedTime * vitesse + depart) % L) + L) % L;
@@ -467,9 +519,332 @@ function Voiture({ couleur, z, vitesse, depart }) {
     g.current.position.y = Math.sin(clock.elapsedTime * 9 + depart) * 0.012;
   });
   return (
-    <group ref={g} position={[0, 0, z]} rotation={[0, vitesse > 0 ? 0 : Math.PI, 0]}>
+    <group ref={g} position={[0, 0, z]} rotation={[0, vitesse > 0 ? 0 : Math.PI, 0]} scale={moto ? 1.2 : 1}>
       <Maillages geo={geo} />
     </group>
+  );
+}
+
+/* ---------- La rue qui réagit ---------- */
+
+// Un écran dans la rue : il affiche un vrai aperçu du projet.
+function Ecran({ src, position, taille }) {
+  const mat = useMemo(() => {
+    const m = new THREE.MeshBasicMaterial({ color: '#dfe6f2' });
+    new THREE.TextureLoader().load(src, (t) => {
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = 4;
+      m.map = t;
+      m.color.set('#ffffff');
+      m.needsUpdate = true;
+    });
+    return m;
+  }, [src]);
+  return (
+    <mesh position={position} material={mat}>
+      <planeGeometry args={taille} />
+    </mesh>
+  );
+}
+
+function Horloge() {
+  const minutes = useRef();
+  const heures = useRef();
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime * (0.5 + presence(1) * 2.5);
+    minutes.current.rotation.z = -t;
+    heures.current.rotation.z = -t / 12 - 1;
+  });
+  return (
+    <group position={[0, 7.05, 1.12]}>
+      <group ref={minutes}>
+        <mesh position={[0, 0.28, 0]} material={MAT.aiguille}>
+          <boxGeometry args={[0.07, 0.6, 0.03]} />
+        </mesh>
+      </group>
+      <group ref={heures}>
+        <mesh position={[0, 0.2, 0]} material={MAT.aiguille}>
+          <boxGeometry args={[0.09, 0.42, 0.03]} />
+        </mesh>
+      </group>
+    </group>
+  );
+}
+
+// La cloche de l'école sonne à l'arrivée.
+function Cloche() {
+  const g = useRef();
+  useFrame(({ clock }) => {
+    g.current.rotation.z = Math.sin(clock.elapsedTime * 7) * 0.55 * presence(1);
+  });
+  return (
+    <group ref={g} position={[4.1, 8.05, -1]}>
+      <mesh position={[0, -0.36, 0]} material={MAT.cloche} castShadow>
+        <cylinderGeometry args={[0.1, 0.36, 0.52, 12]} />
+      </mesh>
+      <mesh position={[0, -0.68, 0]} material={MAT.aiguille}>
+        <sphereGeometry args={[0.08, 8, 6]} />
+      </mesh>
+    </group>
+  );
+}
+
+// Des confettis tombent sur la salle des fêtes à l'arrivée.
+function Confettis() {
+  const N = 130;
+  const pts = useRef();
+  const { geo, vitesses } = useMemo(() => {
+    const pos = new Float32Array(N * 3);
+    const col = new Float32Array(N * 3);
+    const vit = new Float32Array(N);
+    const teintes = [P.rouge, P.jaune, P.papier, '#ff8f7a', P.vertC].map((c) => new THREE.Color(c));
+    for (let i = 0; i < N; i++) {
+      pos[i * 3] = -6.2 + ((i * 37) % 124) / 10;
+      pos[i * 3 + 1] = ((i * 53) % 90) / 10;
+      pos[i * 3 + 2] = 0.6 + ((i * 17) % 30) / 10;
+      vit[i] = 1.1 + ((i * 29) % 10) / 9;
+      const c = teintes[i % 5];
+      col.set([c.r, c.g, c.b], i * 3);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    return { geo: g, vitesses: vit };
+  }, []);
+  useFrame(({ clock }, dt) => {
+    const a = presence(3);
+    pts.current.visible = a > 0.02;
+    if (!pts.current.visible) return;
+    pts.current.material.opacity = a;
+    const pos = geo.attributes.position;
+    const t = clock.elapsedTime;
+    for (let i = 0; i < N; i++) {
+      let y = pos.getY(i) - vitesses[i] * dt;
+      if (y < 0.25) y = 8.6 + (i % 7) * 0.2;
+      pos.setY(i, y);
+      pos.setX(i, pos.getX(i) + Math.sin(t * 2.2 + i) * dt * 0.5);
+    }
+    pos.needsUpdate = true;
+  });
+  return (
+    <points ref={pts} geometry={geo} frustumCulled={false}>
+      <pointsMaterial size={0.2} vertexColors transparent depthWrite={false} fog={false} />
+    </points>
+  );
+}
+
+// La fumée de la cheminée du restaurant, plus dense à l'arrivée.
+function Fumee() {
+  const refs = useRef([]);
+  useFrame(({ clock }) => {
+    const a = 0.3 + presence(4) * 0.45;
+    refs.current.forEach((m, i) => {
+      const u = (clock.elapsedTime * 0.22 + i / 5) % 1;
+      m.position.set(3.6 + u * 0.9 + Math.sin(u * 6 + i) * 0.12, 8.3 + u * 3.2, -3.2);
+      m.scale.setScalar(0.32 + u * 0.85);
+      m.material.opacity = (1 - u) * a;
+    });
+  });
+  return [0, 1, 2, 3, 4].map((i) => (
+    <mesh key={i} ref={(m) => (refs.current[i] = m)}>
+      <sphereGeometry args={[0.6, 10, 8]} />
+      <meshBasicMaterial color="#fff6e0" transparent depthWrite={false} />
+    </mesh>
+  ));
+}
+
+// Le rideau de fer de l'atelier se lève à l'arrivée.
+function PorteGarage() {
+  const g = useRef();
+  const geo = useMemo(() => monde.porteGarage(), []);
+  useFrame(() => {
+    g.current.scale.y = 1 - presence(5) * 0.82;
+  });
+  return (
+    <group ref={g} position={[-2.5, 3.78, 0.2]}>
+      <group position={[0, -3.6, 0]}>
+        <Maillages geo={geo} />
+      </group>
+    </group>
+  );
+}
+
+// La porte de la boutique s'ouvre quand on approche du contact.
+function PorteBoutique({ T }) {
+  const g = useRef();
+  const geo = useMemo(() => monde.porteBoutique(), []);
+  const spec = useMemo(() => ({ t: T.ouvert, p: [1.0, 3.55, 0.09], w: 1.0, h: 0.5, fond: P.papier, encre: P.encre }), [T]);
+  useFrame(() => {
+    g.current.rotation.y = lisse(etat.pl, 7.05, 7.45) * 1.8;
+  });
+  return (
+    <group ref={g} position={[2.1, 0, 0.14]}>
+      <Maillages geo={geo} />
+      <Enseigne spec={spec} />
+    </group>
+  );
+}
+
+/* ---------- Les habitants ---------- */
+
+const JAMBE = new THREE.BoxGeometry(0.13, 0.62, 0.14).translate(0, -0.31, 0);
+const BRAS = new THREE.BoxGeometry(0.11, 0.6, 0.11).translate(0, -0.3, 0);
+
+// Une silhouette qui marche : on anime seulement les jambes et un léger rebond.
+function Silhouette({ habit, peau, allure, salut = false, echelle = 1, refGroupe }) {
+  const geo = useMemo(() => monde.passant(habit, peau), [habit, peau]);
+  const gauche = useRef();
+  const droite = useRef();
+  const bras = useRef();
+  const corps = useRef();
+  useFrame(({ clock }) => {
+    const a = allure.current;
+    const t = clock.elapsedTime * 7.5;
+    gauche.current.rotation.z = Math.sin(t) * 0.55 * a;
+    droite.current.rotation.z = -Math.sin(t) * 0.55 * a;
+    corps.current.position.y = Math.abs(Math.sin(t)) * 0.04 * a;
+    if (bras.current) bras.current.rotation.z = a < 0.2 ? 2.5 + Math.sin(clock.elapsedTime * 6) * 0.35 : 0.1;
+  });
+  return (
+    <group ref={refGroupe} scale={echelle}>
+      <group ref={corps}>
+        <mesh geometry={geo} material={MAT.corps} castShadow />
+        {salut ? (
+          <group ref={bras} position={[0.24, 1.32, 0]}>
+            <mesh geometry={BRAS} material={MAT.corps} />
+          </group>
+        ) : null}
+      </group>
+      <group ref={gauche} position={[0, 0.62, 0.08]}>
+        <mesh geometry={JAMBE} material={MAT.jambe} />
+      </group>
+      <group ref={droite} position={[0, 0.62, -0.08]}>
+        <mesh geometry={JAMBE} material={MAT.jambe} />
+      </group>
+    </group>
+  );
+}
+
+const PASSANTS = [
+  [P.rouge, '#7a4a2a', 2.1, 1.0, 5],
+  [P.jaune, '#5c3a21', 1.5, -0.85, 60],
+  ['#1f9d6b', '#8d5a3b', 2.4, 1.2, 96],
+  [P.rose, '#5c3a21', 11.3, -1.05, 30],
+  ['#22335e', '#7a4a2a', 11.9, 0.9, 80],
+  ['#e0734f', '#8d5a3b', 1.8, -1.15, 118],
+  [P.papier, '#5c3a21', 11.5, 1.1, 132],
+  [P.vertC, '#7a4a2a', 2.3, 0.75, 40],
+];
+
+function Passant({ habit, peau, z, vitesse, depart }) {
+  const g = useRef();
+  const allure = useRef(1);
+  useFrame(({ clock }) => {
+    const L = 150;
+    const x = (((depart + clock.elapsedTime * vitesse) % L) + L) % L;
+    g.current.position.set(x - 22, 0.16, z);
+  });
+  return <Silhouette refGroupe={g} habit={habit} peau={peau} allure={allure} />;
+}
+
+const GUIDE = [2.6, -2.9, 21.1, 35.6, 56.2, 76.3, 90.5, 108.3, 108.3];
+
+// Le guide : il avance avec le visiteur et salue à chaque arrêt.
+function Guide() {
+  const g = useRef();
+  const allure = useRef(0);
+  const x = useRef(null);
+  useFrame((_, dt) => {
+    // Devant chaque arrêt, il se place à côté de l'entrée, sans cacher les écrans.
+    const i = Math.min(GUIDE.length - 2, Math.max(0, Math.floor(etat.pl)));
+    const cible = GUIDE[i] + (GUIDE[i + 1] - GUIDE[i]) * Math.min(1, Math.max(0, etat.pl - i));
+    if (x.current === null) x.current = cible;
+    const avant = x.current;
+    x.current += (cible - avant) * (1 - Math.exp(-Math.min(dt, 0.1) * 2.6));
+    const vitesse = Math.abs(x.current - avant) / Math.max(dt, 0.001);
+    allure.current += (Math.min(1, vitesse / 1.5) - allure.current) * Math.min(1, dt * 6);
+    g.current.position.set(x.current, 0.16, 2.95);
+  });
+  return <Silhouette refGroupe={g} habit="#1e9be0" peau="#5c3a21" allure={allure} echelle={1.18} salut />;
+}
+
+function Oiseaux() {
+  const g = useRef();
+  const ailes = useRef([]);
+  const mat = useMemo(() => new THREE.MeshBasicMaterial({ color: P.encre, transparent: true, fog: false }), []);
+  const aile = useMemo(() => new THREE.BoxGeometry(0.2, 0.02, 0.55).translate(0, 0, 0.275), []);
+  const places = [[0, 0, 0], [-1.3, 0.3, 0.9], [-1.4, -0.2, -0.9], [-2.7, 0.5, 1.7], [-2.8, 0.1, -1.8]];
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime;
+    g.current.position.set(((t * 2.4 + 60) % 230) - 60, 16.5 + Math.sin(t * 0.5) * 1.2, -10);
+    mat.opacity = 1 - etat.n * 0.9;
+    ailes.current.forEach((m, i) => {
+      if (m) m.rotation.x = (i % 2 ? -1 : 1) * (0.25 + Math.sin(t * 9 + Math.floor(i / 2)) * 0.6) + (i % 2 ? Math.PI : 0);
+    });
+  });
+  return (
+    <group ref={g}>
+      {places.map((p, i) => (
+        <group key={i} position={p}>
+          <mesh ref={(m) => (ailes.current[i * 2] = m)} geometry={aile} material={mat} />
+          <mesh ref={(m) => (ailes.current[i * 2 + 1] = m)} geometry={aile} material={mat} />
+        </group>
+      ))}
+    </group>
+  );
+}
+
+/* ---------- La nuit ---------- */
+
+function Lucioles() {
+  const N = 42;
+  const tex = useMemo(() => monde.texHalo(), []);
+  const pts = useRef();
+  const { geo, base } = useMemo(() => {
+    const b = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++) {
+      const jardin = i % 3 === 0;
+      b[i * 3] = jardin ? -40 + ((i * 41) % 320) / 10 : 84 + ((i * 29) % 300) / 10;
+      b[i * 3 + 1] = 0.7 + ((i * 13) % 32) / 10;
+      b[i * 3 + 2] = -8.5 + ((i * 23) % 110) / 10;
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(b.slice(), 3));
+    return { geo: g, base: b };
+  }, []);
+  useFrame(({ clock }) => {
+    pts.current.visible = etat.n > 0.05;
+    if (!pts.current.visible) return;
+    const t = clock.elapsedTime;
+    const pos = geo.attributes.position;
+    for (let i = 0; i < N; i++) {
+      pos.setXYZ(i, base[i * 3] + Math.sin(t * 0.6 + i) * 0.7, base[i * 3 + 1] + Math.sin(t * 0.9 + i * 2) * 0.45, base[i * 3 + 2] + Math.cos(t * 0.5 + i) * 0.6);
+    }
+    pos.needsUpdate = true;
+    pts.current.material.opacity = etat.n * (0.65 + Math.sin(t * 3) * 0.25);
+  });
+  return (
+    <points ref={pts} geometry={geo} frustumCulled={false}>
+      <pointsMaterial map={tex} size={0.55} color="#e9ff9a" transparent blending={THREE.AdditiveBlending} depthWrite={false} fog={false} />
+    </points>
+  );
+}
+
+function EtoileFilante() {
+  const tex = useMemo(() => monde.texHalo(), []);
+  const m = useRef();
+  useFrame(({ clock, camera }) => {
+    const u = (clock.elapsedTime % 9) / 1.1;
+    m.current.visible = u < 1 && etat.n > 0.6;
+    if (!m.current.visible) return;
+    m.current.position.set(camera.position.x + 55 - u * 70, 74 - u * 24, -170);
+    m.current.material.opacity = Math.sin(Math.PI * u) * etat.n;
+  });
+  return (
+    <mesh ref={m} rotation={[0, 0, 0.33]} frustumCulled={false}>
+      <planeGeometry args={[22, 1.1]} />
+      <meshBasicMaterial map={tex} color="#fff6d8" transparent blending={THREE.AdditiveBlending} depthWrite={false} fog={false} />
+    </mesh>
   );
 }
 
@@ -498,36 +873,57 @@ function Decor() {
 
 function Monde({ langue }) {
   const T = ui[langue].enseignes;
+  const passants = etat.leger ? PASSANTS.slice(0, 4) : PASSANTS;
   return (
     <>
       <Chef />
       <Vigie />
       <Decor />
       <Nuages />
-      <Lot nom="africana" x={57.5} fabrique={monde.africana} T={T} />
-      <Lot nom="sekou" x={0} fabrique={monde.sekou} T={T}>
+      <Oiseaux />
+      <Lucioles />
+      <EtoileFilante />
+      <Lot nom="sekou" x={0} rang={0} fabrique={monde.sekou} T={T}>
         <Drapeau />
+        <Horloge />
+        <Cloche />
+        <Ecran src="/projets/sekou/1.webp" position={[4.4, 2.375, 2.58]} taille={[3.05, 2.5]} />
       </Lot>
-      <Lot nom="nolo" x={19} fabrique={monde.nolo} T={T}>
+      <Lot nom="nolo" x={19} rang={1} fabrique={monde.nolo} T={T}>
         <Croix />
+        <Ecran src="/projets/nolo/2.webp" position={[-3.9, 1.81, 2.49]} taille={[1.25, 2.56]} />
       </Lot>
-      <Lot nom="ultron" x={76} fabrique={monde.ultron} T={T}>
+      <Lot nom="mariage" x={38} rang={2} fabrique={monde.mariage} T={T}>
+        <CoeurToit />
+        <Ballons />
+        <Confettis />
+        <Ecran src="/projets/mariage/1.webp" position={[5.2, 1.87, 2.59]} taille={[1.25, 2.7]} />
+      </Lot>
+      <Lot nom="africana" x={57.5} rang={3} fabrique={monde.africana} T={T}>
+        <Fumee />
+      </Lot>
+      <Lot nom="ultron" x={76} rang={4} fabrique={monde.ultron} T={T}>
         <Orbe />
         <Barres />
         <Balise />
+        <PorteGarage />
       </Lot>
-      <Lot nom="mariage" x={38} fabrique={monde.mariage} T={T}>
-        <CoeurToit />
-        <Ballons />
-      </Lot>
-      <Lot nom="services" x={93} fabrique={monde.place} T={T}>
+      <Lot nom="services" x={93} rang={5} fabrique={monde.place} T={T}>
         <Fontaine />
       </Lot>
-      <Lot nom="contact" x={110} fabrique={monde.boutique} T={T}>
+      <Lot nom="contact" x={110} rang={6} fabrique={monde.boutique} T={T}>
         <Curseur />
+        <PorteBoutique T={T} />
+        <Ecran src="/photo.webp" position={[-1.2, 4.2, -7.52]} taille={[2.0, 2.0]} />
+        <Halo couleur="#ffd27a" taille={3.4} base={0.55} nuit={0} position={[-3.2, 4.9, -4.4]} />
+        <Halo couleur="#ffd27a" taille={3.4} base={0.55} nuit={0} position={[0.8, 4.9, -4.4]} />
       </Lot>
+      <Guide />
+      {passants.map(([habit, peau, z, vitesse, depart]) => (
+        <Passant key={depart} habit={habit} peau={peau} z={z} vitesse={vitesse} depart={depart} />
+      ))}
       <Voiture couleur={P.jaune} z={8.6} vitesse={3.2} depart={40} />
-      <Voiture couleur={P.rouge} z={5.1} vitesse={-2.6} depart={150} />
+      <Voiture moto z={5.1} vitesse={-3.4} depart={150} />
     </>
   );
 }
@@ -537,6 +933,7 @@ export default function Scene({ pret, langue }) {
     const n = navigator;
     return matchMedia('(pointer: coarse)').matches || (n.hardwareConcurrency || 4) < 6;
   }, []);
+  etat.leger = leger;
   return (
     <Canvas
       flat
