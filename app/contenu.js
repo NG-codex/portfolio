@@ -32,7 +32,13 @@ export const services = [
 // image : chemin dans public/, par exemple '/projets/mon-projet.jpg' (facultatif)
 // lien : adresse complète du projet (facultatif)
 export const projets = [
-  { titre: '[Projet 1]', texte: '[Le client, le besoin, ce que tu as fait.]', lien: '', image: '' },
+  {
+    titre: 'Africana Meltingpot, restaurant à Lille',
+    texte:
+      "Maquette non officielle, réalisée pour être présentée au restaurant. Une page pensée d'abord pour le téléphone, avec la carte à onglets et une barre d'actions toujours sous le pouce.",
+    lien: '',
+    image: '/projets/africana.svg',
+  },
   { titre: '[Projet 2]', texte: '[Le client, le besoin, ce que tu as fait.]', lien: '', image: '' },
   { titre: '[Projet 3]', texte: '[Le client, le besoin, ce que tu as fait.]', lien: '', image: '' },
 ];
