@@ -22,6 +22,7 @@ Le site s'ouvre sur une rue en 3D que l'on parcourt en faisant défiler la page.
 - Le code de la rue est dans `app/rue/` : `monde.js` dessine les bâtiments, `Scene.jsx` gère la lumière et les animations, `camera.js` règle le cadrage de chaque arrêt.
 - `app/Rue.jsx` relie le défilement de la page à la caméra.
 - Les bâtiments réagissent à l'arrivée (cloche, confettis, rideau de l'atelier), des passants et un guide animent la rue, et le parcours se termine à l'intérieur de la boutique. Sur un appareil modeste, il y a moins de figurants.
+- La boutique abrite un atelier : bureau à deux écrans, tableau des étapes, cadres des projets, carte, diplôme. Les écrans et les cadres ouvrent les aperçus, le téléphone ouvre WhatsApp, la feuille télécharge le CV.
 
 ## Modifier le contenu
 

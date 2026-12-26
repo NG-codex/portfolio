@@ -37,7 +37,7 @@ export const ui = {
     plan: 'Arrêts de la rue',
     arrets: { accueil: 'Accueil', africana: 'Africana', sekou: 'Sekou', nolo: 'Nolo', ultron: 'Ultron', mariage: 'Mariage', services: 'Services', apropos: 'À propos', contact: 'Contact' },
     // Les enseignes de la rue en 3D
-    enseignes: { restaurant: 'Restaurant', ecole: 'École', pharmacie: 'Pharmacie', atelier: 'Atelier', fete: 'Salle des fêtes', services: ['Applications', 'IA et cartes', 'Sites web'], ouvert: 'Ouvert', adresse: 'votre-boutique.fr', nom: 'Emmanuel Ngan Bitjong' },
+    enseignes: { restaurant: 'Restaurant', ecole: 'École', pharmacie: 'Pharmacie', atelier: 'Atelier', fete: 'Salle des fêtes', services: ['Applications', 'IA et cartes', 'Sites web'], ouvert: 'Ouvert', adresse: 'votre-boutique.fr', nom: 'Emmanuel Ngan Bitjong', methode: 'Ma méthode', diplome: ['Licence professionnelle', 'Génie informatique', 'Université Adventiste Cosendai · 2026'], pays: 'Cameroun', ville: 'Yaoundé' },
   },
   en: {
     sauter: 'Skip to content',
@@ -74,6 +74,6 @@ export const ui = {
     passer: (v) => `Switch to the ${v} version`,
     plan: 'Stops along the street',
     arrets: { accueil: 'Home', africana: 'Africana', sekou: 'Sekou', nolo: 'Nolo', ultron: 'Ultron', mariage: 'Wedding', services: 'Services', apropos: 'About', contact: 'Contact' },
-    enseignes: { restaurant: 'Restaurant', ecole: 'School', pharmacie: 'Pharmacy', atelier: 'Workshop', fete: 'Event hall', services: ['Applications', 'AI and maps', 'Websites'], ouvert: 'Open', adresse: 'your-shop.com', nom: 'Emmanuel Ngan Bitjong' },
+    enseignes: { restaurant: 'Restaurant', ecole: 'School', pharmacie: 'Pharmacy', atelier: 'Workshop', fete: 'Event hall', services: ['Applications', 'AI and maps', 'Websites'], ouvert: 'Open', adresse: 'your-shop.com', nom: 'Emmanuel Ngan Bitjong', methode: 'How I work', diplome: ['Professional bachelor\'s degree', 'Computer engineering', 'Université Adventiste Cosendai · 2026'], pays: 'Cameroon', ville: 'Yaoundé' },
   },
 };

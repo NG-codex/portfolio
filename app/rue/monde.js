@@ -400,7 +400,13 @@ export function boutique(T) {
   const B = new Batisseur();
   // Les murs : la boutique est creuse, on y entre à la fin du parcours.
   B.b(-1.475, 0, -0.15, 7.05, 6.9, 0.3, P.papier).b(4.575, 0, -0.15, 0.85, 6.9, 0.3, P.papier).b(3.1, 4.95, -0.15, 2.1, 1.95, 0.3, P.papier);
-  B.b(-4.85, 0, -4, 0.3, 6.9, 8, P.papier).b(4.85, 0, -4, 0.3, 6.9, 8, P.papier).b(0, 0, -7.85, 10, 6.9, 0.3, P.papier);
+  B.b(4.85, 0, -4, 0.3, 6.9, 8, P.papier).b(0, 0, -7.85, 10, 6.9, 0.3, P.papier);
+  // Le mur gauche est percé d'une fenêtre qui donne sur la place.
+  const mur = (x, ep, c, o) => {
+    B.b(x, 0, -4, ep, 2.3, 8, c, o).b(x, 4.9, -4, ep, 2.0, 8, c, o);
+    B.b(x, 2.3, -6.8, ep, 2.6, 2.4, c, o).b(x, 2.3, -1.3, ep, 2.6, 2.6, c, o);
+  };
+  mur(-4.85, 0.3, P.papier);
   B.b(4.575, 0, 0.02, 0.85, 6.9, 0.05, P.creme);
   // Barre du navigateur : trois pastilles et l'adresse
   B.b(0, 6.9, -4, 10.3, 1.4, 8.3, P.encre);
@@ -420,38 +426,81 @@ export function boutique(T) {
   pot(B, 1.45, 0.6, P.jaune);
   pot(B, 4.75, 0.6, P.jaune, 0.85);
 
-  // L'intérieur, éclairé : matière sans ombre, teintes chaudes.
+  // L'intérieur : l'atelier du soir. Matière sans ombre, teintes chaudes.
   const I = { cle: 'neon' };
+  const BOIS = '#b9791a';
+  const BOISF = '#8a5a14';
   B.b(0, 0.02, -4, 9.4, 0.06, 7.4, '#c98a4a', I).b(0, 6.84, -4, 9.4, 0.06, 7.4, '#fff6e2', I);
-  B.b(0, 0.08, -7.66, 9.4, 6.76, 0.06, '#fff1d6', I).b(-4.66, 0.08, -4, 0.06, 6.76, 7.4, '#f4dfba', I).b(4.66, 0.08, -4, 0.06, 6.76, 7.4, '#f4dfba', I);
+  B.b(0, 0.08, -7.66, 9.4, 6.76, 0.06, '#fff1d6', I).b(4.66, 0.08, -4, 0.06, 6.76, 7.4, '#f4dfba', I);
+  mur(-4.66, 0.06, '#f4dfba', I);
   B.b(-1.475, 0.08, -0.34, 6.4, 6.76, 0.06, '#efd8b0', I).b(4.44, 0.08, -0.34, 0.5, 6.76, 0.06, '#efd8b0', I);
   for (let k = 0; k < 6; k++) B.b(-4.0 + k * 1.6, 0.085, -4, 0.04, 0.005, 7.4, '#b57a3c', I);
-  B.c(1.6, 0.09, -3.2, 1.7, 0.02, P.rouge, { ...I, seg: 28 }).c(1.6, 0.1, -3.2, 1.25, 0.02, '#f6b3a5', { ...I, seg: 28 });
-  // Comptoir, sonnette, ordinateur, plante
-  B.b(-1.2, 0.08, -5.4, 4.6, 1.15, 1.0, '#b9791a', I).b(-1.2, 1.23, -5.4, 4.9, 0.12, 1.2, '#8a5a14', I);
-  B.b(-1.2, 0.3, -4.89, 4.2, 0.7, 0.02, '#d39a3a', I);
-  B.s(0.2, 1.45, -5.2, 0.15, P.jaune, I).b(-2.5, 1.35, -5.4, 0.95, 0.04, 0.62, P.encre, I);
-  B.g(new THREE.BoxGeometry(0.95, 0.62, 0.04), P.encre, { p: [-2.5, 1.68, -5.74], r: [-0.25, 0, 0], ...I });
-  B.g(new THREE.BoxGeometry(0.83, 0.5, 0.02), '#7fe3f7', { p: [-2.5, 1.69, -5.71], r: [-0.25, 0, 0], ...I });
-  B.c(0.85, 1.35, -5.5, 0.17, 0.3, P.rouge, { ...I, r2: 0.22, seg: 10 }).i(0.85, 1.95, -5.5, 0.34, P.vert, I).i(0.98, 2.22, -5.5, 0.2, P.vertC, I);
-  // Cadre du portrait (la photo est posée dans la scène) et suspensions
-  B.b(-1.2, 3.05, -7.58, 2.3, 2.3, 0.1, '#d6a02e', I);
-  for (const x of [-3.2, 0.8]) B.b(x, 5.35, -4.6, 0.03, 1.5, 0.03, P.encre, I).c(x, 4.95, -4.6, 0.5, 0.4, P.jaune, { ...I, r2: 0.12, seg: 14 });
-  // Étagères : une boîte par projet
+  B.b(0, 0.08, -7.6, 9.4, 0.28, 0.06, BOISF, I);
+  B.c(0.2, 0.09, -4.4, 2.0, 0.02, P.rouge, { ...I, seg: 30 }).c(0.2, 0.1, -4.4, 1.55, 0.02, '#f6b3a5', { ...I, seg: 30 }).c(0.2, 0.11, -4.4, 0.7, 0.02, P.jaune, { ...I, seg: 24 });
+
+  // Fenêtre : encadrement, croisillons, appui, rideau
+  B.b(-4.78, 2.2, -4.1, 0.34, 0.12, 3.3, BOISF, I).b(-4.78, 4.9, -4.1, 0.34, 0.12, 3.3, BOISF, I);
+  for (const z of [-5.66, -2.54]) B.b(-4.78, 2.3, z, 0.34, 2.6, 0.12, BOISF, I);
+  B.b(-4.78, 2.3, -4.1, 0.1, 2.6, 0.08, BOISF, I).b(-4.78, 3.56, -4.1, 0.1, 0.08, 3.0, BOISF, I);
+  B.b(-4.45, 2.2, -4.1, 0.5, 0.1, 3.4, BOIS, I);
+  B.b(-4.52, 2.6, -2.75, 0.06, 2.5, 0.5, P.rouge, I).b(-4.52, 5.05, -4.1, 0.08, 0.08, 3.5, P.encre, I);
+
+  // Le bureau contre le mur du fond : plateau, caisson à tiroirs, pied
+  B.b(-1.2, 0.95, -6.85, 4.6, 0.1, 1.35, BOIS, I).b(-1.2, 0.88, -6.85, 4.5, 0.07, 1.25, BOISF, I);
+  B.b(0.55, 0.08, -6.85, 1.0, 0.82, 1.2, BOISF, I).b(-3.35, 0.08, -6.85, 0.12, 0.82, 1.2, BOISF, I);
+  for (let k = 0; k < 3; k++) B.b(0.55, 0.14 + k * 0.26, -6.24, 0.86, 0.22, 0.02, BOIS, I).b(0.55, 0.23 + k * 0.26, -6.22, 0.22, 0.04, 0.03, P.jaune, I);
+  // Deux écrans (leur image est posée dans la scène)
+  for (const x of [-2.25, -0.3]) {
+    B.b(x, 1.05, -7.05, 0.5, 0.05, 0.3, P.encre, I).b(x, 1.1, -7.1, 0.1, 0.34, 0.08, P.encre, I);
+    B.b(x, 1.36, -7.08, 1.66, x < -1 ? 1.06 : 1.28, 0.08, P.nuit, I);
+  }
+  // Clavier, souris, carnet, casque, téléphone, CV, tasse
+  B.b(-1.55, 1.05, -6.42, 1.15, 0.04, 0.36, P.encre, I).b(-1.55, 1.09, -6.42, 1.05, 0.012, 0.28, '#40558a', I);
+  B.s(-0.72, 1.09, -6.4, 0.09, P.papier, { ...I, e: [1, 0.6, 1.4], seg: 8 });
+  B.b(-3.0, 1.05, -6.45, 0.5, 0.05, 0.66, P.rouge, I).b(-3.0, 1.1, -6.45, 0.44, 0.01, 0.6, P.papier, I).b(-3.19, 1.05, -6.45, 0.06, 0.07, 0.66, P.encre, I);
+  B.g(new THREE.TorusGeometry(0.22, 0.035, 6, 14, PI), P.encre, { p: [0.72, 1.2, -6.75], ...I });
+  for (const dx of [-0.22, 0.22]) B.d(0.72 + dx, 1.18, -6.75, 0.1, 0.07, P.rouge, { ...I, seg: 12, r: [0, 0, PI / 2] });
+  B.b(0.15, 1.05, -6.42, 0.22, 0.025, 0.42, P.encre, I).b(0.15, 1.076, -6.42, 0.18, 0.004, 0.36, '#25d366', I);
+  B.b(-0.55, 1.05, -6.38, 0.36, 0.012, 0.5, '#ffffff', I);
+  for (let k = 0; k < 4; k++) B.b(-0.55, 1.063, -6.56 + k * 0.09, 0.26 - (k % 2) * 0.06, 0.003, 0.03, P.encre, I);
+  B.c(-3.05, 1.05, -7.05, 0.11, 0.22, P.papier, { ...I, seg: 12 }).c(-3.05, 1.24, -7.05, 0.095, 0.02, '#5a3311', { ...I, seg: 12 });
+  B.g(new THREE.TorusGeometry(0.075, 0.022, 6, 10), P.papier, { p: [-2.92, 1.16, -7.05], ...I });
+  // Lampe de bureau
+  B.c(-3.3, 1.05, -7.2, 0.16, 0.04, P.encre, { ...I, seg: 12 }).b(-3.3, 1.09, -7.2, 0.04, 0.75, 0.04, P.encre, I);
+  B.g(new THREE.BoxGeometry(0.04, 0.5, 0.04), P.encre, { p: [-3.14, 2.0, -7.14], r: [0.3, 0, -0.7], ...I });
+  B.c(-2.98, 1.92, -7.06, 0.2, 0.22, P.jaune, { ...I, r2: 0.08, seg: 12 });
+
+  // Au mur du fond : cadre du portrait, diplôme, tableau blanc, cadres des projets, carte
+  B.b(-1.2, 3.2, -7.58, 2.1, 2.1, 0.1, '#d6a02e', I);
+  B.b(-3.6, 3.35, -7.58, 1.36, 1.06, 0.08, BOISF, I);
+  B.b(1.3, 3.02, -7.58, 2.06, 1.66, 0.08, '#c9ced8', I).b(1.3, 2.96, -7.52, 1.5, 0.06, 0.12, '#c9ced8', I);
+  [P.rouge, '#1d4ed8', P.vert].forEach((c, k) => B.b(0.85 + k * 0.3, 3.02, -7.5, 0.22, 0.05, 0.05, c, I));
+  B.b(0.72, 4.98, -7.58, 0.76, 1.44, 0.08, P.encre, I).b(1.72, 4.98, -7.58, 0.76, 1.48, 0.08, '#4a150a', I);
+  B.b(3.75, 4.2, -7.58, 1.24, 1.64, 0.08, BOISF, I);
+  B.d(2.85, 5.85, -7.57, 0.5, 0.08, P.encre, { ...I, seg: 28 }).d(2.85, 5.85, -7.54, 0.43, 0.06, '#ffffff', { ...I, seg: 28 });
+  // Plante suspendue (elle se balance dans la scène) : le crochet
+  B.b(-3.65, 6.6, -6.9, 0.05, 0.25, 0.05, P.encre, I);
+
+  // Petit serveur et imprimante, à droite
+  B.b(3.5, 0.08, -7.0, 1.2, 1.75, 1.0, P.nuit, I).b(3.5, 0.2, -6.49, 1.0, 1.5, 0.02, '#22335e', I);
+  for (let k = 0; k < 5; k++) B.b(3.5, 0.32 + k * 0.28, -6.47, 0.9, 0.04, 0.02, '#364c85', I);
+  B.b(3.5, 1.83, -6.95, 1.0, 0.36, 0.8, P.papier, I).b(3.5, 2.0, -6.54, 0.7, 0.04, 0.06, P.encre, I).b(3.5, 2.19, -7.1, 0.7, 0.02, 0.4, '#ffffff', I);
+
+  // Étagères du mur de droite : une boîte par projet
   for (let e = 0; e < 3; e++) {
-    B.b(4.35, 1.5 + e * 1.3, -4.2, 0.55, 0.08, 4.6, '#8a5a14', I);
+    B.b(4.35, 1.5 + e * 1.3, -3.6, 0.55, 0.08, 4.6, BOISF, I);
     ['#1d4ed8', '#1f9d6b', P.rose, '#e0734f', '#22335e'].forEach((c, k) => {
-      B.b(4.35, 1.58 + e * 1.3, -6.1 + ((k + e) % 5) * 0.92, 0.4, 0.5 + ((k * 2 + e) % 3) * 0.14, 0.62, c, I);
+      B.b(4.35, 1.58 + e * 1.3, -5.5 + ((k + e) % 5) * 0.92, 0.4, 0.5 + ((k * 2 + e) % 3) * 0.14, 0.62, c, I);
     });
   }
-  // Plante verte dans l'angle
-  B.c(-3.9, 0.08, -6.9, 0.36, 0.7, P.rouge, { ...I, r2: 0.46, seg: 10 }).i(-3.9, 1.6, -6.9, 0.75, P.vert, I).i(-3.6, 2.3, -6.8, 0.5, P.vertC, I).i(-4.1, 2.5, -7.0, 0.42, P.vertS, I);
+  // Suspensions
+  for (const x of [-2.6, 1.6]) B.b(x, 5.55, -3.6, 0.03, 1.3, 0.03, P.encre, I).c(x, 5.15, -3.6, 0.5, 0.4, P.jaune, { ...I, r2: 0.12, seg: 14 });
   return {
     geo: B.fin(),
     boite: [10.9, 8.4, 9],
     enseignes: [
       { t: T.adresse, p: [1.05, 7.6, 0.17], w: 6.6, h: 0.8, fond: P.encre, pilule: P.papier, encre: P.encre, graisse: 700 },
-      { t: T.nom, p: [-1.2, 2.72, -7.5], w: 3.0, h: 0.42, fond: '#fff1d6', encre: P.encre, eclaire: true },
+      { t: T.nom, p: [-1.2, 2.86, -7.5], w: 3.0, h: 0.42, fond: '#fff1d6', encre: P.encre, eclaire: true },
     ],
   };
 }
@@ -462,6 +511,221 @@ export function porteBoutique() {
   B.b(1.0, 0.12, 0, 2.0, 4.75, 0.1, P.rouge).b(1.0, 0.12, 0.052, 1.7, 0.6, 0.01, P.rougeS);
   B.b(1.0, 2.0, 0.06, 1.3, 2.4, 0.04, 0, { cle: 'vitreA' }).s(1.76, 1.75, 0.1, 0.12, P.jaune);
   return B.fin();
+}
+
+// La chaise de bureau, pivot au sol.
+export function chaise() {
+  const B = new Batisseur();
+  const I = { cle: 'neon' };
+  for (let k = 0; k < 5; k++) {
+    const a = (k / 5) * PI * 2;
+    B.g(new THREE.BoxGeometry(0.62, 0.06, 0.09), P.encre, { p: [Math.cos(a) * 0.3, 0.12, Math.sin(a) * 0.3], r: [0, -a, 0], ...I });
+    B.s(Math.cos(a) * 0.58, 0.08, Math.sin(a) * 0.58, 0.07, P.nuit, { ...I, seg: 6 });
+  }
+  B.c(0, 0.14, 0, 0.06, 0.62, P.acier, { ...I, seg: 8 }).b(0, 0.76, 0, 0.95, 0.14, 0.95, P.rouge, I);
+  B.b(0, 0.9, 0.42, 0.9, 0.78, 0.12, P.rouge, I).b(0, 0.98, 0.49, 0.5, 0.42, 0.04, P.rougeS, I);
+  return B.fin();
+}
+
+// Le chat endormi sur l'appui de la fenêtre.
+export function chat() {
+  const B = new Batisseur();
+  const I = { cle: 'neon' };
+  const R = '#e08a3c';
+  B.c(0, 0, 0, 0.5, 0.12, P.rouge, { ...I, seg: 16, e: [0.75, 1, 1.25] });
+  B.s(0, 0.3, 0, 0.3, R, { ...I, e: [0.85, 0.72, 1.35], seg: 12 }).s(0.02, 0.33, 0.42, 0.2, R, { ...I, seg: 10 });
+  for (const dx of [-0.11, 0.11]) B.c(dx + 0.02, 0.46, 0.44, 0.06, 0.13, R, { ...I, r2: 0.005, seg: 5 });
+  B.g(new THREE.TorusGeometry(0.26, 0.05, 6, 12, PI * 1.1), R, { p: [0.05, 0.16, -0.2], r: [PI / 2, 0, 2.4], ...I });
+  B.s(0.02, 0.3, 0.6, 0.035, '#5a3311', { ...I, seg: 6 });
+  return B.fin();
+}
+
+// La plante suspendue, accrochée à l'origine.
+export function suspension() {
+  const B = new Batisseur();
+  const I = { cle: 'neon' };
+  B.b(0, -0.9, 0, 0.02, 0.9, 0.02, P.encre, I).c(0, -1.25, 0, 0.2, 0.36, P.jaune, { ...I, r2: 0.3, seg: 10 });
+  B.i(0, -0.82, 0, 0.36, P.vert, I).i(0.22, -1.0, 0.1, 0.24, P.vertC, I).i(-0.2, -1.05, -0.05, 0.22, P.vertS, I);
+  for (const [dx, dy] of [[0.3, -1.5], [-0.28, -1.65], [0.1, -1.8]]) B.i(dx, dy, 0.08, 0.14, P.vertC, I);
+  return B.fin();
+}
+
+/* Textures de l'atelier */
+
+function toile(w, h) {
+  const cv = document.createElement('canvas');
+  cv.width = w;
+  cv.height = h;
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return { cv, x: cv.getContext('2d'), tex };
+}
+const police = () => getComputedStyle(document.documentElement).getPropertyValue('--titres').trim() || 'sans-serif';
+
+// Le tableau blanc : la méthode en quatre étapes.
+export function texTableau(titre, etapes) {
+  const { cv, x, tex } = toile(760, 600);
+  const dessine = () => {
+    x.fillStyle = '#ffffff';
+    x.fillRect(0, 0, cv.width, cv.height);
+    x.fillStyle = P.encre;
+    x.font = `800 58px ${police()}, sans-serif`;
+    x.fillText(titre, 44, 84);
+    x.strokeStyle = P.rouge;
+    x.lineWidth = 7;
+    x.lineCap = 'round';
+    x.beginPath();
+    x.moveTo(46, 108);
+    x.quadraticCurveTo(200, 122, 44 + x.measureText(titre).width, 104);
+    x.stroke();
+    etapes.forEach((e, i) => {
+      const y = 190 + i * 104;
+      x.fillStyle = [P.rouge, '#1d4ed8', P.vert, P.encre][i % 4];
+      x.beginPath();
+      x.arc(82, y, 34, 0, PI * 2);
+      x.fill();
+      x.fillStyle = '#ffffff';
+      x.font = `800 40px ${police()}, sans-serif`;
+      x.textAlign = 'center';
+      x.fillText(String(i + 1), 82, y + 14);
+      x.textAlign = 'left';
+      x.fillStyle = P.encre;
+      let px = 44;
+      x.font = `700 ${px}px ${police()}, sans-serif`;
+      while (x.measureText(e).width > 560 && px > 26) x.font = `700 ${--px}px ${police()}, sans-serif`;
+      x.fillText(e, 142, y + 15);
+      if (i < etapes.length - 1) {
+        x.strokeStyle = '#9aa3b5';
+        x.lineWidth = 5;
+        x.beginPath();
+        x.moveTo(82, y + 42);
+        x.lineTo(82, y + 62);
+        x.stroke();
+      }
+    });
+    tex.needsUpdate = true;
+  };
+  dessine();
+  document.fonts?.load(`800 40px ${police()}`).then(dessine, () => {});
+  return tex;
+}
+
+// Le diplôme encadré.
+export function texDiplome(lignes) {
+  const { cv, x, tex } = toile(640, 480);
+  const dessine = () => {
+    x.fillStyle = '#fffaf0';
+    x.fillRect(0, 0, 640, 480);
+    x.strokeStyle = '#d6a02e';
+    x.lineWidth = 10;
+    x.strokeRect(22, 22, 596, 436);
+    x.lineWidth = 3;
+    x.strokeRect(38, 38, 564, 404);
+    x.fillStyle = P.encre;
+    x.textAlign = 'center';
+    x.font = `800 46px ${police()}, sans-serif`;
+    x.fillText(lignes[0], 320, 150, 520);
+    x.font = `700 40px ${police()}, sans-serif`;
+    x.fillText(lignes[1], 320, 220, 520);
+    x.font = `600 27px ${police()}, sans-serif`;
+    x.fillText(lignes[2], 320, 286, 520);
+    x.fillStyle = P.rouge;
+    x.beginPath();
+    x.arc(320, 372, 40, 0, PI * 2);
+    x.fill();
+    x.fillStyle = '#d6a02e';
+    x.beginPath();
+    x.arc(320, 372, 24, 0, PI * 2);
+    x.fill();
+    tex.needsUpdate = true;
+  };
+  dessine();
+  document.fonts?.load(`800 40px ${police()}`).then(dessine, () => {});
+  return tex;
+}
+
+// La carte du Cameroun, tracée à grands traits, avec un repère sur Yaoundé.
+const CAMEROUN = [[8.5, 4.6], [8.9, 4.0], [9.7, 3.7], [9.8, 2.3], [11.3, 2.2], [13.3, 2.2], [14.5, 2.2], [16.1, 1.7], [16.1, 2.6], [15.1, 3.9], [14.5, 4.6], [14.6, 5.9], [15.3, 7.4], [15.0, 8.4], [13.9, 9.6], [14.6, 10.0], [15.5, 10.0], [15.1, 11.0], [14.9, 12.2], [14.2, 13.0], [14.1, 12.3], [13.8, 11.1], [13.2, 9.9], [12.8, 8.8], [12.2, 8.4], [11.8, 7.0], [11.1, 6.5], [10.5, 7.0], [10.1, 6.9], [9.6, 6.5], [8.9, 5.8]];
+export function texCarte(pays, ville) {
+  const { cv, x, tex } = toile(480, 640);
+  const X = (lon) => 60 + ((lon - 8.3) / 8) * 360;
+  const Y = (lat) => 560 - ((lat - 1.5) / 11.7) * 470;
+  const dessine = () => {
+    x.fillStyle = P.ciel;
+    x.fillRect(0, 0, 480, 640);
+    x.beginPath();
+    CAMEROUN.forEach(([lon, lat], i) => (i ? x.lineTo(X(lon), Y(lat)) : x.moveTo(X(lon), Y(lat))));
+    x.closePath();
+    x.fillStyle = '#f2c85a';
+    x.fill();
+    x.strokeStyle = P.encre;
+    x.lineWidth = 5;
+    x.lineJoin = 'round';
+    x.stroke();
+    x.fillStyle = P.encre;
+    x.font = `800 40px ${police()}, sans-serif`;
+    x.textAlign = 'center';
+    x.fillText(pays, 240, 56);
+    const yx = X(11.52);
+    const yy = Y(3.87);
+    x.fillStyle = P.rouge;
+    x.beginPath();
+    x.arc(yx, yy - 22, 15, 0, PI * 2);
+    x.moveTo(yx - 13, yy - 14);
+    x.lineTo(yx, yy + 4);
+    x.lineTo(yx + 13, yy - 14);
+    x.fill();
+    x.fillStyle = '#ffffff';
+    x.beginPath();
+    x.arc(yx, yy - 22, 6, 0, PI * 2);
+    x.fill();
+    x.fillStyle = P.encre;
+    x.font = `700 28px ${police()}, sans-serif`;
+    x.textAlign = 'left';
+    x.fillText(ville, yx + 22, yy - 10);
+    tex.needsUpdate = true;
+  };
+  dessine();
+  document.fonts?.load(`800 40px ${police()}`).then(dessine, () => {});
+  return tex;
+}
+
+// L'écran de code : des lignes colorées qui défilent.
+export function texCode() {
+  const { x, tex } = toile(512, 320);
+  const teintes = ['#7fe3f7', '#ffc83d', '#f6b3a5', '#9fe6b0', '#c9ced8'];
+  const lignes = Array.from({ length: 40 }, (_, i) => ({
+    retrait: [0, 1, 2, 2, 1, 0, 1, 2, 3, 1][i % 10],
+    mots: Array.from({ length: 2 + ((i * 7) % 4) }, (_, k) => [30 + ((i * 13 + k * 29) % 80), teintes[(i + k * 2) % 5]]),
+  }));
+  const dessine = (t) => {
+    x.fillStyle = '#0d162b';
+    x.fillRect(0, 0, 512, 320);
+    x.fillStyle = '#172446';
+    x.fillRect(0, 0, 512, 26);
+    [P.rouge, P.jaune, '#9fe6b0'].forEach((c, k) => {
+      x.fillStyle = c;
+      x.beginPath();
+      x.arc(18 + k * 20, 13, 6, 0, PI * 2);
+      x.fill();
+    });
+    const decal = (t * 22) % (lignes.length * 24);
+    for (let i = 0; i < lignes.length * 2; i++) {
+      const y = 44 + i * 24 - decal;
+      if (y < 30 || y > 330) continue;
+      const l = lignes[i % lignes.length];
+      let cx = 20 + l.retrait * 26;
+      for (const [w, c] of l.mots) {
+        x.fillStyle = c;
+        x.fillRect(cx, y, w, 10);
+        cx += w + 12;
+      }
+    }
+    tex.needsUpdate = true;
+  };
+  dessine(0);
+  return { tex, dessine };
 }
 
 // Le rideau de fer de l'atelier, base à l'origine.

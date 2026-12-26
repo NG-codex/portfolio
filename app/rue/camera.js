@@ -20,11 +20,11 @@ export const POSES = [
   { c: [93, 3.1, -2], w: 15, h: 7.4, lacet: -8, tangage: 5, d: 0.88 }, // services, la place
   { c: [110, 5.6, 1], w: 16, h: 13, lacet: 14, tangage: 3, d: 0.95 }, // à propos, la boutique
   {
-    pos: [113.25, 3.0, -0.9],
-    c: [108.9, 3.25, -7.4],
-    fov: 46,
+    pos: [113.3, 3.1, -0.85],
+    c: [108.0, 3.35, -7.4],
+    fov: 56,
     d: 1,
-    etroit: { c: [108.8, 3.9, -7.5], fov: 52 },
+    etroit: { pos: [113.25, 3.0, -0.9], c: [108.8, 3.9, -7.5], fov: 52 },
     via: { pos: [113.1, 2.6, 9.5], c: [113.1, 2.5, -2] },
   }, // contact, à l'intérieur de la boutique
 ];

@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { FOV, pose } from './camera';
 import { quitter } from '../Rue';
+import { contenu } from '../contenu';
 import { ui } from '../textes';
 import { aller, etat, presence } from './etat';
 import * as monde from './monde';
@@ -241,6 +242,7 @@ function Enseigne({ spec }) {
 }
 
 const INVISIBLE = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
+const COQUE = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side: THREE.BackSide });
 
 // Un bâtiment cliquable : il mène à la fiche du projet.
 function Lot({ nom, x, rang = 0, fabrique, T, children }) {
@@ -527,8 +529,27 @@ function Voiture({ couleur, z, vitesse, depart, moto = false }) {
 
 /* ---------- La rue qui réagit ---------- */
 
-// Un écran dans la rue : il affiche un vrai aperçu du projet.
-function Ecran({ src, position, taille }) {
+// Ce qu'on peut toucher dans la scène : le curseur devient une main.
+const touche = (action) => ({
+  onClick: (e) => {
+    e.stopPropagation();
+    action();
+  },
+  onPointerOver: (e) => {
+    e.stopPropagation();
+    document.body.style.cursor = 'pointer';
+  },
+  onPointerOut: () => {
+    document.body.style.cursor = '';
+  },
+});
+const ouvrirGalerie = (cle) => () => document.querySelector(`[data-arret="${cle}"] .apercu`)?.click();
+const ouvrirWhatsApp = () => document.querySelector('.contact a.bouton')?.click();
+const telechargerCv = () =>
+  (document.querySelector(`.contact a[download][lang="${document.documentElement.lang}"]`) || document.querySelector('.contact a[download]'))?.click();
+
+// Un écran : il affiche un vrai aperçu du projet. Avec « action », on peut le toucher.
+function Ecran({ src, position, taille, action }) {
   const mat = useMemo(() => {
     const m = new THREE.MeshBasicMaterial({ color: '#dfe6f2' });
     new THREE.TextureLoader().load(src, (t) => {
@@ -541,8 +562,27 @@ function Ecran({ src, position, taille }) {
     return m;
   }, [src]);
   return (
+    <mesh position={position} material={mat} {...(action ? touche(action) : {})}>
+      <planeGeometry args={taille} />
+    </mesh>
+  );
+}
+
+// Une image dessinée (tableau blanc, diplôme, carte) posée sur un mur.
+function Affiche({ texture, position, taille }) {
+  const mat = useMemo(() => new THREE.MeshBasicMaterial({ map: texture }), [texture]);
+  return (
     <mesh position={position} material={mat}>
       <planeGeometry args={taille} />
+    </mesh>
+  );
+}
+
+// Une zone invisible que l'on peut toucher (téléphone, CV).
+function Zone({ position, taille, action }) {
+  return (
+    <mesh position={position} material={INVISIBLE} {...touche(action)}>
+      <boxGeometry args={taille} />
     </mesh>
   );
 }
@@ -675,13 +715,171 @@ function PorteBoutique({ T }) {
   const geo = useMemo(() => monde.porteBoutique(), []);
   const spec = useMemo(() => ({ t: T.ouvert, p: [1.0, 3.55, 0.09], w: 1.0, h: 0.5, fond: P.papier, encre: P.encre }), [T]);
   useFrame(() => {
-    g.current.rotation.y = lisse(etat.pl, 7.05, 7.45) * 1.8;
+    // Elle s'ouvre en grand, jusqu'à se plaquer contre le mur, pour dégager la vue de la pièce.
+    g.current.rotation.y = lisse(etat.pl, 7.05, 7.5) * 2.7;
   });
   return (
     <group ref={g} position={[2.1, 0, 0.14]}>
       <Maillages geo={geo} />
       <Enseigne spec={spec} />
     </group>
+  );
+}
+
+/* ---------- L'atelier du soir, dans la boutique ---------- */
+
+function EcranCode() {
+  const { tex, dessine } = useMemo(() => monde.texCode(), []);
+  const mat = useMemo(() => new THREE.MeshBasicMaterial({ map: tex }), [tex]);
+  const dernier = useRef(0);
+  useFrame(({ clock }) => {
+    // Le code ne défile que lorsqu'on est près de la boutique, huit fois par seconde.
+    if (etat.pl < 6.6 || clock.elapsedTime - dernier.current < 0.12) return;
+    dernier.current = clock.elapsedTime;
+    dessine(clock.elapsedTime);
+  });
+  return (
+    <mesh position={[-2.25, 1.89, -7.03]} material={mat}>
+      <planeGeometry args={[1.54, 0.95]} />
+    </mesh>
+  );
+}
+
+// L'horloge murale donne l'heure du visiteur.
+function HorlogeMurale() {
+  const minutes = useRef();
+  const heures = useRef();
+  const secondes = useRef();
+  useFrame(() => {
+    const d = new Date();
+    const s = d.getSeconds() + d.getMilliseconds() / 1000;
+    const m = d.getMinutes() + s / 60;
+    secondes.current.rotation.z = -(s / 60) * Math.PI * 2;
+    minutes.current.rotation.z = -(m / 60) * Math.PI * 2;
+    heures.current.rotation.z = -(((d.getHours() % 12) + m / 60) / 12) * Math.PI * 2;
+  });
+  const aiguille = (ref, long, large, couleur) => (
+    <group ref={ref}>
+      <mesh position={[0, long / 2, 0]}>
+        <boxGeometry args={[large, long, 0.02]} />
+        <meshBasicMaterial color={couleur} />
+      </mesh>
+    </group>
+  );
+  return (
+    <group position={[2.85, 5.85, -7.5]}>
+      {aiguille(heures, 0.22, 0.05, P.encre)}
+      {aiguille(minutes, 0.34, 0.035, P.encre)}
+      {aiguille(secondes, 0.38, 0.015, P.rouge)}
+    </group>
+  );
+}
+
+function Chaise() {
+  const g = useRef();
+  const geo = useMemo(() => monde.chaise(), []);
+  useFrame(({ clock }) => {
+    g.current.rotation.y = 0.9 + Math.sin(clock.elapsedTime * 0.45) * 0.35;
+  });
+  return (
+    <group ref={g} position={[1.1, 0.08, -5.5]}>
+      <Maillages geo={geo} />
+    </group>
+  );
+}
+
+function Chat() {
+  const g = useRef();
+  const geo = useMemo(() => monde.chat(), []);
+  useFrame(({ clock }) => {
+    const r = 1 + Math.sin(clock.elapsedTime * 1.5) * 0.035;
+    g.current.scale.set(1, r, 1);
+  });
+  return (
+    <group ref={g} position={[-4.42, 2.3, -4.75]} rotation={[0, Math.PI / 2, 0]}>
+      <Maillages geo={geo} />
+    </group>
+  );
+}
+
+function PlanteSuspendue() {
+  const g = useRef();
+  const geo = useMemo(() => monde.suspension(), []);
+  useFrame(({ clock }) => {
+    g.current.rotation.z = Math.sin(clock.elapsedTime * 0.9) * 0.07;
+  });
+  return (
+    <group ref={g} position={[-3.65, 6.6, -6.9]}>
+      <Maillages geo={geo} />
+    </group>
+  );
+}
+
+// La vapeur du café.
+function Vapeur() {
+  const refs = useRef([]);
+  useFrame(({ clock }) => {
+    refs.current.forEach((m, i) => {
+      const u = (clock.elapsedTime * 0.35 + i / 3) % 1;
+      m.position.set(-3.05 + Math.sin(u * 5 + i) * 0.05, 1.3 + u * 0.6, -7.05);
+      m.scale.setScalar(0.5 + u);
+      m.material.opacity = (1 - u) * 0.6;
+    });
+  });
+  return [0, 1, 2].map((i) => (
+    <mesh key={i} ref={(m) => (refs.current[i] = m)}>
+      <sphereGeometry args={[0.07, 8, 6]} />
+      <meshBasicMaterial color="#ffffff" transparent depthWrite={false} />
+    </mesh>
+  ));
+}
+
+// Les voyants du petit serveur clignotent.
+function Voyants() {
+  const refs = useRef([]);
+  useFrame(({ clock }) => {
+    refs.current.forEach((m, i) => {
+      m.material.opacity = Math.sin(clock.elapsedTime * (3 + i * 1.7) + i * 2) > 0.1 ? 1 : 0.18;
+    });
+  });
+  return [0, 1, 2, 3, 4, 5].map((i) => (
+    <mesh key={i} ref={(m) => (refs.current[i] = m)} position={[3.12 + (i % 3) * 0.13, 0.5 + Math.floor(i / 3) * 0.56, -6.46]}>
+      <boxGeometry args={[0.07, 0.07, 0.02]} />
+      <meshBasicMaterial color={i % 2 ? '#25d366' : '#7fe3f7'} transparent />
+    </mesh>
+  ));
+}
+
+function Atelier({ T, etapes }) {
+  const tableau = useMemo(() => monde.texTableau(T.methode, etapes), [T, etapes]);
+  const diplome = useMemo(() => monde.texDiplome(T.diplome), [T]);
+  const carte = useMemo(() => monde.texCarte(T.pays, T.ville), [T]);
+  return (
+    <>
+      <Ecran src="/photo.webp" position={[-1.2, 4.25, -7.52]} taille={[1.86, 1.86]} />
+      <EcranCode />
+      <Ecran src="/projets/sekou/1.webp" position={[-0.3, 2.0, -7.03]} taille={[1.54, 1.26]} action={ouvrirGalerie('sekou')} />
+      <Ecran src="/projets/nolo/2.webp" position={[0.72, 5.7, -7.53]} taille={[0.64, 1.31]} action={ouvrirGalerie('nolo')} />
+      <Ecran src="/projets/mariage/1.webp" position={[1.72, 5.72, -7.53]} taille={[0.63, 1.36]} action={ouvrirGalerie('mariage')} />
+      <Affiche texture={tableau} position={[1.3, 3.85, -7.53]} taille={[1.94, 1.53]} />
+      <Affiche texture={diplome} position={[-3.6, 3.88, -7.53]} taille={[1.24, 0.93]} />
+      <Affiche texture={carte} position={[3.75, 5.02, -7.53]} taille={[1.1, 1.47]} />
+      <HorlogeMurale />
+      <Chaise />
+      <Chat />
+      <PlanteSuspendue />
+      <Vapeur />
+      <Voyants />
+      {/* Une coque invisible : de l'intérieur, un clic sur un mur ne traverse pas vers la rue. */}
+      <mesh position={[0, 3.45, -4]} material={COQUE} onClick={(e) => e.stopPropagation()} onPointerOver={(e) => e.stopPropagation()}>
+        <boxGeometry args={[9.6, 6.9, 7.6]} />
+      </mesh>
+      <Zone position={[0.15, 1.2, -6.42]} taille={[0.5, 0.4, 0.6]} action={ouvrirWhatsApp} />
+      <Zone position={[-0.55, 1.2, -6.38]} taille={[0.55, 0.4, 0.65]} action={telechargerCv} />
+      <Halo couleur="#ffd27a" taille={2.6} base={0.6} nuit={0} position={[-2.98, 1.85, -6.9]} />
+      <Halo couleur="#ffd27a" taille={3.4} base={0.5} nuit={0} position={[-2.6, 5.1, -3.4]} />
+      <Halo couleur="#ffd27a" taille={3.4} base={0.5} nuit={0} position={[1.6, 5.1, -3.4]} />
+    </>
   );
 }
 
@@ -873,6 +1071,7 @@ function Decor() {
 
 function Monde({ langue }) {
   const T = ui[langue].enseignes;
+  const etapes = useMemo(() => contenu(langue).profil.etapes, [langue]);
   const passants = etat.leger ? PASSANTS.slice(0, 4) : PASSANTS;
   return (
     <>
@@ -914,9 +1113,7 @@ function Monde({ langue }) {
       <Lot nom="contact" x={110} rang={6} fabrique={monde.boutique} T={T}>
         <Curseur />
         <PorteBoutique T={T} />
-        <Ecran src="/photo.webp" position={[-1.2, 4.2, -7.52]} taille={[2.0, 2.0]} />
-        <Halo couleur="#ffd27a" taille={3.4} base={0.55} nuit={0} position={[-3.2, 4.9, -4.4]} />
-        <Halo couleur="#ffd27a" taille={3.4} base={0.55} nuit={0} position={[0.8, 4.9, -4.4]} />
+        <Atelier T={T} etapes={etapes} />
       </Lot>
       <Guide />
       {passants.map(([habit, peau, z, vitesse, depart]) => (
