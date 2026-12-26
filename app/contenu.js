@@ -11,6 +11,7 @@ export const site = 'https://portfolio-sage-nu-41.vercel.app';
 const NOM = 'Emmanuel Ngan Bitjong';
 const EMAIL = 'nganbitjongemmanuel@gmail.com';
 const TELEPHONE = { texte: '+237 692 59 25 54', lien: 'tel:+237692592554' };
+const WHATSAPP = 'https://wa.me/237692592554';
 
 // Les deux CV, dans public/cv/.
 const cv = [
@@ -82,6 +83,7 @@ const langues = {
     contacts: [
       { nom: 'E-mail', texte: EMAIL, lien: `mailto:${EMAIL}` },
       { nom: 'Téléphone', ...TELEPHONE },
+      { nom: 'WhatsApp', texte: 'Écrire sur WhatsApp', lien: WHATSAPP, bouton: true },
     ],
   },
 
@@ -134,6 +136,7 @@ const langues = {
     contacts: [
       { nom: 'Email', texte: EMAIL, lien: `mailto:${EMAIL}` },
       { nom: 'Phone', ...TELEPHONE },
+      { nom: 'WhatsApp', texte: 'Message me on WhatsApp', lien: WHATSAPP, bouton: true },
     ],
   },
 };

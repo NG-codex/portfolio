@@ -108,7 +108,13 @@ export default function Site({ langue }) {
               <h2>{t.titreContact}</h2>
               <ul>
                 {contacts.map((c) => (
-                  <li key={c.nom}><span>{c.nom}</span><a href={c.lien}>{c.texte}</a></li>
+                  <li key={c.nom}>
+                    {c.bouton ? (
+                      <a className="bouton" href={c.lien} target="_blank" rel="noopener">{c.texte}</a>
+                    ) : (
+                      <><span>{c.nom}</span><a href={c.lien}>{c.texte}</a></>
+                    )}
+                  </li>
                 ))}
                 <li>
                   <span>{t.cvCourt}</span>
