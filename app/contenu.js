@@ -39,8 +39,20 @@ export const projets = [
     lien: '',
     image: '/projets/africana.svg',
   },
-  { titre: '[Projet 2]', texte: '[Le client, le besoin, ce que tu as fait.]', lien: '', image: '' },
-  { titre: '[Projet 3]', texte: '[Le client, le besoin, ce que tu as fait.]', lien: '', image: '' },
+  {
+    titre: 'Sekou, gestion scolaire',
+    texte:
+      "Une application pour un groupe scolaire bilingue : inscriptions, frais et caisse, notes et bulletins, absences, espace parent. Elle s'installe sur le téléphone et la saisie continue sans réseau. React, Node.js et PostgreSQL.",
+    lien: '',
+    image: '/projets/sekou.webp',
+  },
+  {
+    titre: 'Nolo, orientation santé au Cameroun',
+    texte:
+      "Prototype réalisé en équipe pour le hackathon AI for Good Lab de l'UIT. Il repère les signes de danger et oriente vers un établissement, un médicament ou du sang disponible, en français et en anglais. Données de démonstration.",
+    lien: '',
+    image: '/projets/nolo.webp',
+  },
 ];
 
 // Exemple : { nom: 'E-mail', texte: 'bonjour@exemple.fr', lien: 'mailto:bonjour@exemple.fr' }
