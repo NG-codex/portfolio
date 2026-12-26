@@ -64,7 +64,7 @@ a { color: inherit; }
 
 .contact { background: var(--rouge); color: #fff; }
 .contact :focus-visible { outline-color: #fff; }
-.contact ul, .contact p { margin-top: 28px; font-size: 20px; }
+.contact ul, .contact p { margin-top: 28px; font-size: clamp(16px, 4.9vw, 20px); }
 .contact li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
 .contact li span { width: 90px; }
 .contact li a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; text-underline-offset: 5px; overflow-wrap: anywhere; }

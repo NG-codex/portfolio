@@ -10,7 +10,8 @@ export const profil = {
   intro:
     "Je suis Aaron, développeur web freelance. Je conçois des sites clairs et rapides, pensés d'abord pour le téléphone.",
   aPropos: [
-    '[Deux ou trois phrases sur toi : ton parcours, ta ville, ce que tu aimes construire.]',
+    "Je suis développeur web full-stack freelance, basé au Cameroun. Je travaille à distance et en direct avec vous : vous parlez à la personne qui construit votre site.",
+    "J'aime les outils qui servent au quotidien : gérer une école, trouver un médicament, réunir les souvenirs d'un mariage. Je les pense pour le téléphone et, quand il le faut, pour les connexions fragiles.",
   ],
 };
 
@@ -70,4 +71,6 @@ export const projets = [
 ];
 
 // Exemple : { nom: 'E-mail', texte: 'bonjour@exemple.fr', lien: 'mailto:bonjour@exemple.fr' }
-export const contacts = [];
+export const contacts = [
+  { nom: 'E-mail', texte: 'nganbitjongemmanuel@gmail.com', lien: 'mailto:nganbitjongemmanuel@gmail.com' },
+];
