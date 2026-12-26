@@ -67,7 +67,7 @@ const langues = {
     profil: {
       nom: NOM,
       metier: 'Développeur full-stack',
-      titre: 'Donnez pignon sur rue à vos idées.',
+      titre: 'Chaque projet a sa porte. Je construis la vôtre.',
       intro:
         "Je bâtis des sites et des applications sur mesure, de la première esquisse à la mise en ligne. Ils tiennent dans la poche, fonctionnent sans réseau et, quand il le faut, cherchent, cartographient et répondent grâce à l'intelligence artificielle.",
       aPropos: [
@@ -144,7 +144,7 @@ const langues = {
     profil: {
       nom: NOM,
       metier: 'Full-stack developer',
-      titre: 'Give your ideas an address of their own.',
+      titre: 'Every project has its door. I build yours.',
       intro:
         'I build custom websites and applications, from the first sketch to launch. They fit in a pocket, work offline and, when needed, search, map and answer with the help of artificial intelligence.',
       aPropos: [

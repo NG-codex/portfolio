@@ -40,7 +40,9 @@ export default function Site({ langue }) {
         <section className="bande accueil arret" id="accueil" data-arret="accueil" data-pos="haut">
           <div className="pose">
             <div className="fiche nue">
-              <h1>{profil.titre}</h1>
+              <h1>
+                {profil.titre.split(/(?<=\.) /).map((phrase) => <span key={phrase}>{phrase} </span>)}
+              </h1>
               <p className="intro">{profil.intro}</p>
               <p className="actions">
                 <a className="bouton" href={whatsapp.lien} target="_blank" rel="noopener">{whatsapp.texte}</a>
