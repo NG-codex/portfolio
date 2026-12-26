@@ -1,6 +1,6 @@
 # Portfolio
 
-Portfolio d'Aaron, développeur web freelance. Site d'une page fait avec Next.js (App Router), en export statique.
+Portfolio d'Emmanuel Ngan Bitjong, développeur web freelance. Site d'une page fait avec Next.js (App Router), en export statique.
 
 ## Lancer le site
 
@@ -28,4 +28,4 @@ Le site existe en français (`/`) et en anglais (`/en/`). Les textes de présent
 
 Les images et captures des projets vont dans `public/projets/`, les deux CV dans `public/cv/`.
 
-Avant la mise en ligne, passer `brouillon` à `false` dans ce fichier pour autoriser l'indexation par les moteurs de recherche.
+Le site est ouvert aux moteurs de recherche (`brouillon` vaut `false` dans `app/contenu.js`). L'adresse publique du site figure dans `app/contenu.js`, `public/robots.txt` et `public/sitemap.xml` : la changer aux trois endroits si le site passe sur un autre nom de domaine.

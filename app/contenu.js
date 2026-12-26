@@ -2,9 +2,15 @@
 // Pour changer un texte, modifier la même entrée dans les deux langues.
 
 // Tant que "brouillon" vaut true, le site demande aux moteurs de recherche de ne pas l'indexer.
-export const brouillon = true;
+export const brouillon = false;
 
+// L'adresse publique du site, à changer si le site passe sur un nom de domaine à toi.
+// Elle figure aussi dans public/robots.txt et public/sitemap.xml.
+export const site = 'https://portfolio-sage-nu-41.vercel.app';
+
+const NOM = 'Emmanuel Ngan Bitjong';
 const EMAIL = 'nganbitjongemmanuel@gmail.com';
+const TELEPHONE = { texte: '+237 692 59 25 54', lien: 'tel:+237692592554' };
 
 // Les deux CV, dans public/cv/.
 const cv = [
@@ -29,7 +35,7 @@ const projets = [
 const langues = {
   fr: {
     profil: {
-      nom: 'Aaron',
+      nom: NOM,
       metier: 'Développeur web freelance',
       titre: 'Votre vitrine, aussi soignée en ligne que dans la rue.',
       intro:
@@ -73,12 +79,15 @@ const langues = {
           "Pendant la fête, les invités partagent photos, vidéos et messages audio depuis leur table. À l'entrée, un QR code enregistre chaque arrivée, et les mariés retrouvent tout dans un tableau de bord.",
       },
     },
-    contacts: [{ nom: 'E-mail', texte: EMAIL, lien: `mailto:${EMAIL}` }],
+    contacts: [
+      { nom: 'E-mail', texte: EMAIL, lien: `mailto:${EMAIL}` },
+      { nom: 'Téléphone', ...TELEPHONE },
+    ],
   },
 
   en: {
     profil: {
-      nom: 'Aaron',
+      nom: NOM,
       metier: 'Freelance web developer',
       titre: 'Your shopfront, as polished online as on the street.',
       intro:
@@ -122,7 +131,10 @@ const langues = {
           'During the party, guests share photos, videos and voice messages from their table. At the entrance, a QR code records each arrival, and the couple finds everything in one dashboard.',
       },
     },
-    contacts: [{ nom: 'Email', texte: EMAIL, lien: `mailto:${EMAIL}` }],
+    contacts: [
+      { nom: 'Email', texte: EMAIL, lien: `mailto:${EMAIL}` },
+      { nom: 'Phone', ...TELEPHONE },
+    ],
   },
 };
 

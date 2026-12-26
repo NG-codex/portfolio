@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-sage-nu-41.vercel.app/sitemap.xml
